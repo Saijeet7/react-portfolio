@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Saijeet">
+  <rect width="180" height="180" rx="40" fill="#0f1115"/>
+  <rect x="6" y="6" width="168" height="168" rx="34" fill="none" stroke="#f07316" stroke-width="5"/>
+  <text
+    x="90"
+    y="118"
+    text-anchor="middle"
+    font-family="Arial Black, Arial, sans-serif"
+    font-size="96"
+    font-weight="700"
+    fill="#f07316"
+  >S</text>
+</svg>
