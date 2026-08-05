@@ -34,7 +34,7 @@ export const personJsonLd = () => ({
   "@type": "Person",
   name: "Saijeet Upadhyay",
   url: seoDefaults.siteUrl,
-  jobTitle: "Frontend Developer · Project Lead",
+  jobTitle: "Senior Frontend Developer · Project Lead",
   email: "mailto:saijeet2022@gmail.com",
   address: {
     "@type": "PostalAddress",

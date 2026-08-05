@@ -5,9 +5,9 @@ export const SITE_URL = "https://saijeet.com";
 export const seoDefaults: SeoDefaults = {
   siteName: "Saijeet Upadhyay",
   siteUrl: SITE_URL,
-  defaultTitle: "Saijeet Upadhyay | Frontend Developer, UI & Project Lead",
+  defaultTitle: "Saijeet Upadhyay | Senior Frontend Developer, UI & Project Lead",
   defaultDescription:
-    "Frontend developer, UI craftsman, and project lead based in Kathmandu, Nepal. Building polished interfaces, leading digital delivery, and shipping production web experiences.",
+    "Senior frontend developer, UI craftsman, and project lead based in Kathmandu, Nepal. Building polished interfaces, leading digital delivery, and shipping production web experiences.",
   twitterHandle: "@saijeet1999",
   ogImage: `${SITE_URL}/og-image.jpg`,
 };

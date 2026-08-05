@@ -11,12 +11,12 @@ export const education: EducationItem[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Client digital delivery (travel & education brands)",
-    title: "Project Lead · Frontend Developer · UI",
-    type: "Client delivery",
-    period: "Ongoing",
+    company: "Last Door Solutions & client delivery",
+    title: "Senior Frontend Developer · UI · Project Lead",
+    type: "Full-time / client work",
+    period: "2024 — Present",
     description:
-      "Lead and build production websites end to end — owning frontend development, UI implementation, and project management. 50+ websites over 4 years, including many travel brands beyond the featured list. SEO and site optimization focus mainly from 2026.",
+      "Senior frontend developer since 2024 — building modern interfaces, leading projects, and owning UI delivery across travel, education, and agency brands. 50+ websites over 4 years, including many travel brands beyond the featured list. SEO and site optimization focus mainly from 2026.",
     highlights: [
       "50+ websites delivered over 4 years across travel, education, agency, and contract work",
       "Frontend development on many additional travel sites beyond featured case studies",
@@ -26,34 +26,21 @@ export const experience: ExperienceItem[] = [
       "Custom WordPress theme development with vanilla JS and SCSS across most client builds (except Discovery World Trekking and Nature Excursion)",
       "UI-focused frontend work: layout systems, responsive interfaces, and interaction polish",
       "Pixel-perfect design-to-development workflow — translating Figma and design specs into production UI",
+      "Frontend UI for confidential enterprise data load / transform / sync workflows",
       "Collaboration with Microsoft Azure, Basecamp for task management, and Slack for team communication",
       "Complete frontend development for Travel Max Guide (2022)",
       "SEO work mainly from 2026 — site structure and optimization for discoverability",
       "Confidential white-label and contract projects for USA, Australia, and other international clients",
-      "Frontend development on a confidential enterprise data load / transform / sync platform",
       "Migrated Idealaya and Last Door agency sites from Gatsby to modern React",
-    ],
-  },
-  {
-    company: "Enterprise data platform (confidential)",
-    title: "Frontend Developer · UI",
-    type: "Product",
-    period: "Contract",
-    description:
-      "Contributed frontend and UI development on a confidential enterprise data platform for loading, transforming, and synchronizing operational data at scale.",
-    highlights: [
-      "Frontend interfaces for data load, transform, and sync workflows",
-      "UI patterns for operational data pipelines and operator clarity",
-      "Collaborated within a broader product and integration delivery team",
     ],
   },
   {
     company: "Last Door Solutions",
     title: "Web Developer (Junior) · Frontend & UI",
     type: "Full-time",
-    period: "Dec 2022 — Present",
+    period: "Dec 2022 — 2023",
     description:
-      "Build and maintain modern client interfaces with an emphasis on clean UI, frontend architecture, performance, and maintainable React. Includes migrating agency properties from Gatsby to the latest React stack.",
+      "Built and maintained modern client interfaces with an emphasis on clean UI, frontend architecture, performance, and maintainable React. Contributed to agency property updates and frontend delivery.",
   },
   {
     company: "Last Door Solutions",

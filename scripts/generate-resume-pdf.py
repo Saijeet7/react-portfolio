@@ -9,6 +9,7 @@ OUT = Path(__file__).resolve().parents[1] / "public" / "resume" / "Saijeet-Upadh
 ACCENT = (240, 115, 22)
 INK = (22, 26, 32)
 MUTED = (90, 98, 110)
+LINK = (30, 90, 160)
 RULE = (210, 214, 220)
 
 
@@ -95,6 +96,29 @@ def bullet(pdf: CV, text: str) -> None:
     pdf.multi_cell(usable, 4.4, clean(text), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
 
+def project_entry(pdf: CV, title: str, detail: str, url: str | None = None) -> None:
+    pdf.set_x(pdf.l_margin)
+    pdf.set_font("Helvetica", "B", 9)
+    pdf.set_text_color(*INK)
+    pdf.cell(0, 4.5, clean(title), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_font("Helvetica", "", 9)
+    pdf.set_text_color(*MUTED)
+    pdf.multi_cell(0, 4.2, clean(detail), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    if url:
+        pdf.set_font("Helvetica", "U", 8)
+        pdf.set_text_color(*LINK)
+        pdf.cell(
+            0,
+            4,
+            clean(url.replace("https://", "").replace("www.", "")),
+            link=url,
+            new_x=XPos.LMARGIN,
+            new_y=YPos.NEXT,
+        )
+    pdf.set_text_color(*INK)
+    pdf.ln(0.8)
+
+
 def build() -> None:
     pdf = CV(format="A4", unit="mm")
     pdf.alias_nb_pages()
@@ -111,7 +135,7 @@ def build() -> None:
     pdf.cell(
         0,
         6,
-        "Frontend Developer  |  UI  |  Project Lead",
+        "Senior Frontend Developer  |  UI  |  Project Lead",
         new_x=XPos.LMARGIN,
         new_y=YPos.NEXT,
     )
@@ -133,56 +157,44 @@ def build() -> None:
     section(pdf, "Professional Summary")
     body(
         pdf,
-        "Frontend developer and project lead who crafts clean UI and owns delivery "
-        "from scope to launch. 50+ websites over 4 years, including many travel brands "
-        "beyond the featured case studies. Experienced building responsive interfaces in React and "
-        "custom WordPress themes (vanilla JS + SCSS), translating designs into pixel-perfect "
-        "production UI, and leading client communication. "
+        "Senior frontend developer (since 2024) and project lead who crafts clean UI "
+        "and owns delivery from scope to launch. 50+ websites over 4 years, including many "
+        "travel brands beyond the featured case studies. Experienced building responsive "
+        "interfaces in React and custom WordPress themes (vanilla JS + SCSS), translating "
+        "designs into pixel-perfect production UI, and leading client communication. "
         "SEO and site optimization focus mainly from 2026. Delivered production sites for travel, "
-        "education, and agency brands, plus confidential international contract work and "
-        "frontend UI for an enterprise data load / transform / sync platform.",
+        "education, and agency brands, plus confidential international work and frontend UI "
+        "for enterprise data load / transform / sync workflows.",
     )
 
     section(pdf, "Experience")
 
-    job_header(pdf, "Project Lead | Frontend Developer | UI", "Ongoing")
-    company_line(
-        pdf,
-        "Client digital delivery (travel & education brands)",
-        "Client delivery",
-    )
+    job_header(pdf, "Senior Frontend Developer | UI | Project Lead", "2024 - Present")
+    company_line(pdf, "Last Door Solutions & client delivery", "Full-time / client work")
     body(
         pdf,
-        "Lead and build production websites end to end - frontend development, UI "
-        "implementation, and project management. SEO focus mainly from 2026.",
+        "Senior frontend developer since 2024 - building modern interfaces, leading projects, "
+        "and owning UI delivery across travel, education, and agency brands. SEO focus mainly from 2026.",
     )
     for item in [
         "50+ websites over 4 years, including many additional travel frontend builds beyond featured projects",
         "Designed and developed sherpatashi.com end to end (UI + frontend, 2026)",
         "Project lead and frontend/UI delivery across Discovery World Trekking, Nepal Alternative Treks (2023), Himalaya Trip (2023), Capstone Debate, Wild Yak, Nepal River Runner (2025), Nature Excursion (2025)",
         "Complete frontend for Travel Max Guide (2022); development lead on Film in Nepal",
+        "Frontend UI for confidential enterprise data load / transform / sync workflows",
         "Pixel-perfect design-to-development workflow from Figma specs to production UI",
         "Custom WordPress themes (vanilla JS + SCSS); Gatsby to React migrations for Idealaya and Last Door only",
-        "SEO work mainly from 2026; confidential white-label / contract work for USA, Australia, and other markets",
+        "Microsoft Azure, Basecamp for tasks, Slack for communication; confidential white-label work (US, AU, global)",
     ]:
         bullet(pdf, item)
     pdf.ln(1.5)
 
-    job_header(pdf, "Frontend Developer | UI", "Contract")
-    company_line(pdf, "Enterprise data platform (confidential)", "Product")
-    body(
-        pdf,
-        "Frontend and UI for a confidential enterprise data platform - load, transform, "
-        "and sync workflows for operational data at scale.",
-    )
-    pdf.ln(1)
-
-    job_header(pdf, "Web Developer (Junior) | Frontend & UI", "Dec 2022 - Present")
+    job_header(pdf, "Web Developer (Junior) | Frontend & UI", "Dec 2022 - 2023")
     company_line(pdf, "Last Door Solutions", "Full-time")
     body(
         pdf,
-        "Build and maintain modern client interfaces with clean UI, React architecture, "
-        "and performance. Migrated agency properties from Gatsby to the latest React stack.",
+        "Built and maintained modern client interfaces with clean UI, React architecture, "
+        "and performance. Contributed to agency property updates and frontend delivery.",
     )
     pdf.ln(1)
 
@@ -195,38 +207,69 @@ def build() -> None:
 
     section(pdf, "Selected Projects")
     projects = [
-        ("Sherpa Tashi (2026)", "End-to-end design + frontend - sherpatashi.com"),
         (
-            "Discovery World Trekking (2024+)",
-            "Project lead, frontend delivery - discoveryworldtrekking.com",
+            "Sherpa Tashi (2026)",
+            "End-to-end design + frontend",
+            "https://sherpatashi.com/",
         ),
         (
-            "Nepal Alternative Treks (2023) / Himalaya Trip (2023)",
+            "Discovery World Trekking (2024+)",
+            "Project lead, frontend delivery",
+            "https://www.discoveryworldtrekking.com/",
+        ),
+        (
+            "Nepal Alternative Treks (2023)",
             "Frontend lead and project lead",
+            "https://nepalalternativetreks.com/",
+        ),
+        (
+            "Himalaya Trip (2023)",
+            "Project lead, frontend, UI updates",
+            "https://himalayatrip.com/",
         ),
         (
             "Film in Nepal",
-            "Development lead / frontend on a production film-services brand - filminnepal.com",
+            "Development lead / frontend",
+            "https://filminnepal.com/",
         ),
         (
-            "Nepal River Runner / Nature Excursion (2025)",
+            "Nepal River Runner (2025)",
             "Project lead and frontend delivery",
+            "https://nepalriverrunner.com/",
         ),
-        ("Travel Max Guide (2022)", "Complete frontend - travelmaxguide.com"),
         (
-            "Idealaya / Last Door",
-            "Gatsby to React migrations - idealaya.com, lastdoorsolutions.com",
+            "Nature Excursion (2025)",
+            "Project lead and delivery",
+            "https://natureexcursion.com/",
+        ),
+        (
+            "Travel Max Guide (2022)",
+            "Complete frontend",
+            "https://travelmaxguide.com/",
+        ),
+        (
+            "Idealaya",
+            "Gatsby to React migration",
+            "https://idealaya.com/",
+        ),
+        (
+            "Last Door Solutions",
+            "Gatsby to React migration",
+            "https://lastdoorsolutions.com/",
+        ),
+        (
+            "Capstone Debate",
+            "Project lead, frontend delivery",
+            "https://capstonedebate.com/",
+        ),
+        (
+            "Wild Yak Journeys",
+            "Project lead, frontend delivery",
+            "https://wildyakjourneys.com/",
         ),
     ]
-    for title, detail in projects:
-        pdf.set_x(pdf.l_margin)
-        pdf.set_font("Helvetica", "B", 9)
-        pdf.set_text_color(*INK)
-        pdf.cell(0, 4.5, clean(title), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-        pdf.set_font("Helvetica", "", 9)
-        pdf.set_text_color(*MUTED)
-        pdf.multi_cell(0, 4.2, clean(detail), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-        pdf.set_text_color(*INK)
+    for title, detail, url in projects:
+        project_entry(pdf, title, detail, url)
 
     section(pdf, "Skills")
     skills = [

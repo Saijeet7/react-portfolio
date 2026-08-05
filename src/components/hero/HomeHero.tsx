@@ -236,7 +236,7 @@ const FloatBadge = styled.div`
 export const HomeHero = () => (
   <Hero>
     <div>
-      <Eyebrow>Frontend · UI · Project leadership</Eyebrow>
+      <Eyebrow>Senior frontend · UI · Project leadership</Eyebrow>
       <Title>{profile.heroTitle}</Title>
       <Role>{profile.heroSubtitle}</Role>
       <Lead>{profile.heroDescription}</Lead>
@@ -286,7 +286,7 @@ export const HomeHero = () => (
       />
       <FloatBadge>
         <span>Focus</span>
-        Frontend · UI · Lead
+        Senior Frontend · Lead
       </FloatBadge>
     </Media>
   </Hero>
