@@ -1,81 +1,107 @@
-import type { CertificationItem, EducationItem, ExperienceItem, SkillItem } from "@/types";
+import type {
+  CertificationItem,
+  EducationItem,
+  ExperienceItem,
+  SkillGroup,
+} from "@/types";
 
 export const education: EducationItem[] = [
   {
     school: "University of Wolverhampton",
     degree: "Bachelor's degree, Information Technology",
-    period: "2020 — 2022",
+    period: "2020 – 2022",
     detail: "Graduated",
   },
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Last Door Solutions & client delivery",
-    title: "Senior Frontend Developer · UI · Project Lead",
-    type: "Full-time / client work",
-    period: "2024 — Present",
+    company: "Last Door",
+    title: "Senior Frontend Developer and Project Lead",
+    type: "Full-time",
+    period: "2024 – Present",
+    location: "Kathmandu · Remote",
     description:
-      "Senior frontend developer since 2024 — building modern interfaces, leading projects, and owning UI delivery across travel, education, and agency brands. 50+ websites over 4 years, including many travel brands beyond the featured list. SEO and site optimization focus mainly from 2026.",
+      "I lead frontend work and delivery on client websites for travel, education and agency brands, from project setup and scoping through launch and later updates.",
     highlights: [
-      "50+ websites delivered over 4 years across travel, education, agency, and contract work",
-      "Frontend development on many additional travel sites beyond featured case studies",
-      "Designed and developed sherpatashi.com end to end from scratch — UI and frontend",
-      "Development lead on filminnepal.com with the build team",
-      "Project lead and frontend/UI delivery for Discovery World Trekking, Nepal Alternative Treks, Himalaya Trip, Capstone Debate, Wild Yak Journeys, Nepal River Runner, and Nature Excursion",
-      "Custom WordPress theme development with vanilla JS and SCSS across most client builds (except Discovery World Trekking and Nature Excursion)",
-      "UI-focused frontend work: layout systems, responsive interfaces, and interaction polish",
-      "Pixel-perfect design-to-development workflow — translating Figma and design specs into production UI",
-      "Frontend UI for confidential enterprise data load / transform / sync workflows",
-      "Collaboration with Microsoft Azure, Basecamp for task management, and Slack for team communication",
-      "Complete frontend development for Travel Max Guide (2022)",
-      "SEO work mainly from 2026 — site structure and optimization for discoverability",
-      "Confidential white-label and contract projects for USA, Australia, and other international clients",
-      "Migrated Idealaya and Last Door agency sites from Gatsby to modern React",
+      "Designed and built sherpatashi.com from scratch",
+      "Project lead on Discovery World Trekking, Nepal Alternative Treks, Himalaya Trip, Capstone Debate, Wild Yak Journeys, Nepal River Runner and Nature Excursion",
+      "Development lead on filminnepal.com",
+      "Moved the Idealaya and Last Door agency sites from Gatsby to React",
+      "Frontend for a confidential enterprise platform that loads, transforms and syncs asset data",
+      "White-label and contract builds for clients in the US and Australia",
+      "SEO work since 2026: site structure, metadata and performance",
     ],
   },
   {
-    company: "Last Door Solutions",
-    title: "Web Developer (Junior) · Frontend & UI",
+    company: "Last Door",
+    title: "Web Developer",
     type: "Full-time",
-    period: "Dec 2022 — 2023",
+    period: "Sep 2022 – 2023",
+    location: "Kathmandu · Remote",
     description:
-      "Built and maintained modern client interfaces with an emphasis on clean UI, frontend architecture, performance, and maintainable React. Contributed to agency property updates and frontend delivery.",
+      "Built page modules and full sites in HTML, SCSS and JavaScript on custom WordPress themes, with ACF, custom post types and Gravity Forms on the backend. Worked on accessibility (WCAG and ADA) and site performance.",
+    highlights: [
+      "Built almost all of the frontend for travelmaxguide.com",
+    ],
   },
   {
-    company: "Last Door Solutions",
-    title: "Web Developer · Frontend",
+    company: "Last Door",
+    title: "Web Developer Intern",
     type: "Internship",
-    period: "Jun 2022 — Dec 2022",
+    period: "Jun – Aug 2022",
+    location: "Nepal · Hybrid",
     description:
-      "Contributed to client website delivery, learned production frontend workflows, and shipped UI features across active projects.",
+      "Built page modules in HTML, SCSS and JavaScript, supported senior developers on client sites and handled content migration.",
   },
 ];
 
-export const skills: SkillItem[] = [
-  { name: "HTML", category: "frontend" },
-  { name: "CSS", category: "frontend" },
-  { name: "SCSS", category: "frontend" },
-  { name: "Tailwind CSS", category: "frontend" },
-  { name: "JavaScript", category: "frontend" },
-  { name: "React", category: "frontend" },
-  { name: "Next.js", category: "frontend" },
-  { name: "TypeScript", category: "frontend" },
-  { name: "styled-components", category: "frontend" },
-  { name: "WordPress", category: "frontend" },
-  { name: "UI Design", category: "frontend" },
-  { name: "Responsive UI", category: "frontend" },
-  { name: "Pixel-perfect UI", category: "frontend" },
-  { name: "Figma", category: "tools" },
-  { name: "Git", category: "tools" },
-  { name: "Microsoft Azure", category: "tools" },
-  { name: "Basecamp", category: "tools" },
-  { name: "Slack", category: "tools" },
-  { name: "Project Lead", category: "other" },
-  { name: "Project Management", category: "other" },
-  { name: "SEO", category: "other" },
-  { name: "Enterprise data UI", category: "other" },
-  { name: "Python", category: "other" },
+export const skills: SkillGroup[] = [
+  {
+    label: "Frontend",
+    items: [
+      "HTML",
+      "CSS and SCSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "styled-components",
+    ],
+  },
+  {
+    label: "WordPress",
+    items: [
+      "Custom themes",
+      "ACF Pro",
+      "Custom post types",
+      "Gutenberg blocks",
+      "Gravity Forms",
+      "PHP",
+    ],
+  },
+  {
+    label: "Practice",
+    items: [
+      "Figma to code",
+      "Responsive layout",
+      "Accessibility (WCAG)",
+      "Performance",
+      "SEO",
+    ],
+  },
+  {
+    label: "Delivery and tools",
+    items: [
+      "Project management",
+      "Client communication",
+      "Git",
+      "Basecamp",
+      "Slack",
+      "Microsoft Azure",
+    ],
+  },
 ];
 
 export const certifications: CertificationItem[] = [
@@ -95,6 +121,6 @@ export const certifications: CertificationItem[] = [
     credentialId: "UC-6c769a4c-3cf5-4813-94a8-3ef158891b2b",
     credentialUrl:
       "https://www.udemy.com/certificate/UC-6c769a4c-3cf5-4813-94a8-3ef158891b2b/",
-    skills: ["React.js", "Django"],
+    skills: ["React", "Django"],
   },
 ];

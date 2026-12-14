@@ -1,96 +1,58 @@
 import styled from "styled-components";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-  faTwitter,
-} from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { DocumentHead } from "@/components/seo/DocumentHead";
-import { IntroText } from "@/components/content/IntroText";
-import { SectionTitle } from "@/components/content/SectionTitle";
+import { PageHeader } from "@/components/ui/Primitives";
 import { profile } from "@/content";
 import { socialLinks } from "@/constants";
+import { breadcrumbJsonLd } from "@/utils/seo";
 
-const iconMap = {
-  twitter: faTwitter,
-  instagram: faInstagram,
-  linkedin: faLinkedin,
-  github: faGithub,
-} as const;
+const List = styled.ul`
+  max-width: 660px;
+  border-top: 1px solid ${({ theme }) => theme.cardBorder};
 
-const Panel = styled.div`
-  display: grid;
-  gap: 18px;
-  max-width: 560px;
-  margin-top: 8px;
-`;
+  li {
+    border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
+  }
 
-const Card = styled.a`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid ${({ theme }) => theme.cardBorder};
-  background: ${({ theme }) => theme.surface};
-  text-decoration: none;
-  color: ${({ theme }) => theme.fontColor};
-  font-family: "Manrope", sans-serif;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  a,
+  div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    text-decoration: none;
+    color: inherit;
+  }
 
-  svg {
+  span.label {
+    color: ${({ theme }) => theme.muted};
+    font-size: 0.925rem;
+  }
+
+  span.value {
+    font-size: 1.05rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  span.arrow {
+    color: ${({ theme }) => theme.muted};
+  }
+
+  a:hover span.value,
+  a:hover span.arrow {
     color: ${({ theme }) => theme.accent};
   }
 
-  &:hover {
-    border-color: ${({ theme }) => theme.accent};
-    background: ${({ theme }) => theme.accentSoft};
-  }
-`;
+  @media (max-width: 520px) {
+    a,
+    div {
+      grid-template-columns: 1fr auto;
+    }
 
-const Meta = styled.p`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid ${({ theme }) => theme.cardBorder};
-  background: ${({ theme }) => theme.surface};
-  font-family: "Manrope", sans-serif;
-  font-weight: 600;
-  color: ${({ theme }) => theme.fontColorLight};
-
-  svg {
-    color: ${({ theme }) => theme.accent};
-  }
-`;
-
-const Socials = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
-`;
-
-const Social = styled.a`
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid ${({ theme }) => theme.cardBorder};
-  background: ${({ theme }) => theme.surface};
-  color: ${({ theme }) => theme.fontColor};
-  transition: all 0.2s ease;
-
-  &:hover {
-    color: ${({ theme }) => theme.accent};
-    border-color: ${({ theme }) => theme.accent};
-    background: ${({ theme }) => theme.accentSoft};
+    span.label {
+      grid-column: 1 / -1;
+    }
   }
 `;
 
@@ -98,36 +60,42 @@ export const ContactPage = () => (
   <>
     <DocumentHead
       title="Contact"
-      description="Contact Saijeet Upadhyay for frontend development, UI work, project leadership, or collaboration."
+      description="Contact Saijeet Upadhyay, frontend developer and project lead in Kathmandu, about website builds, WordPress work or project leadership."
       path="/contact"
+      jsonLd={breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+      ])}
     />
-    <IntroText text={profile.tagline} />
-    <SectionTitle
-      title={profile.contactTitle}
-      subtitle="Reach out by email or social — no form needed."
+    <PageHeader
+      kicker="Contact"
+      title="Get in touch"
+      lead="Email is the best way to reach me. A few lines about the project and your timeline is plenty to start with."
     />
-    <Panel>
-      <Card href={`mailto:${profile.email}`}>
-        <FontAwesomeIcon icon={faEnvelope} />
-        {profile.email}
-      </Card>
-      <Meta>
-        <FontAwesomeIcon icon={faLocationDot} />
-        {profile.location}
-      </Meta>
-      <Socials>
-        {socialLinks.map((link) => (
-          <Social
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={link.label}
-          >
-            <FontAwesomeIcon icon={iconMap[link.icon]} />
-          </Social>
-        ))}
-      </Socials>
-    </Panel>
+
+    <List>
+      <li>
+        <a href={`mailto:${profile.email}`}>
+          <span className="label">Email</span>
+          <span className="value">{profile.email}</span>
+          <span className="arrow">→</span>
+        </a>
+      </li>
+      {socialLinks.map((link) => (
+        <li key={link.label}>
+          <a href={link.href} target="_blank" rel="noopener noreferrer me">
+            <span className="label">{link.label}</span>
+            <span className="value">{link.handle}</span>
+            <span className="arrow">↗</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <div>
+          <span className="label">Location</span>
+          <span className="value">{profile.location} (GMT+5:45)</span>
+        </div>
+      </li>
+    </List>
   </>
 );

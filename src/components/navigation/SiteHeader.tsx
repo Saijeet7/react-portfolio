@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faLightbulb, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faMoon, faSun, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { navItems } from "@/constants";
 import { profile } from "@/content";
 
@@ -15,226 +15,173 @@ const HeaderBar = styled.header`
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(16px) saturate(1.2);
   background: ${({ theme }) => theme.glass};
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
 `;
 
 const Inner = styled.div`
-  width: min(1120px, 100%);
+  width: min(1080px, 100%);
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 0 24px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
+
+  @media (max-width: 520px) {
+    padding: 0 20px;
+  }
 `;
 
 const Brand = styled(Link)`
-  font-family: "Futura", sans-serif;
-  font-size: 1.35rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-decoration: none;
   color: ${({ theme }) => theme.fontColor};
+`;
 
-  span {
-    color: ${({ theme }) => theme.accent};
-  }
+const Right = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 28px;
 `;
 
 const DesktopNav = styled.nav`
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 28px;
 
-  @media (max-width: 860px) {
+  @media (max-width: 720px) {
     display: none;
   }
 `;
 
 const NavItem = styled(NavLink)`
   text-decoration: none;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.925rem;
+  font-weight: 500;
   color: ${({ theme }) => theme.muted};
-  padding: 10px 14px;
-  border-radius: 10px;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease;
 
+  &:hover,
   &.active {
-    color: ${({ theme }) => theme.accent};
-    background: ${({ theme }) => theme.accentSoft};
-  }
-
-  &:hover {
     color: ${({ theme }) => theme.fontColor};
-    background: ${({ theme }) => theme.surface};
   }
-`;
-
-const Actions = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
 `;
 
 const IconButton = styled.button`
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   border: 1px solid ${({ theme }) => theme.cardBorder};
-  background: ${({ theme }) => theme.surface};
+  background: transparent;
   color: ${({ theme }) => theme.fontColor};
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  transition: border-color 0.15s ease;
 
   &:hover {
-    border-color: ${({ theme }) => theme.accent};
-    color: ${({ theme }) => theme.accent};
-    background: ${({ theme }) => theme.accentSoft};
+    border-color: ${({ theme }) => theme.fontColor};
   }
 `;
 
-const ContactCta = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  color: #fff;
-  font-family: "Manrope", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 11px 18px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, ${({ theme }) => theme.accent}, #ff8f3c);
-  box-shadow: 0 8px 20px ${({ theme }) => theme.accentSoft};
-  transition: transform 0.2s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-  }
-
-  @media (max-width: 860px) {
-    display: none;
-  }
+const Buttons = styled.div`
+  display: flex;
+  gap: 8px;
 `;
 
 const MenuButton = styled(IconButton)`
-  @media (min-width: 861px) {
+  @media (min-width: 721px) {
     display: none;
   }
 `;
 
-const MobilePanel = styled.div<{ $open: boolean }>`
-  display: ${({ $open }) => ($open ? "grid" : "none")};
-  gap: 8px;
+const MobilePanel = styled.nav`
+  display: grid;
   padding: 8px 20px 20px;
-  width: min(1120px, 100%);
-  margin: 0 auto;
   border-top: 1px solid ${({ theme }) => theme.cardBorder};
 
-  @media (min-width: 861px) {
+  @media (min-width: 721px) {
     display: none;
   }
 `;
 
 const MobileLink = styled(NavLink)`
   text-decoration: none;
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  color: ${({ theme }) => theme.fontColor};
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.surface};
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: ${({ theme }) => theme.fontColorLight};
+  padding: 14px 0;
+  border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
+
+  &:last-child {
+    border-bottom: 0;
+  }
 
   &.active {
-    color: ${({ theme }) => theme.accent};
-    background: ${({ theme }) => theme.accentSoft};
+    color: ${({ theme }) => theme.fontColor};
   }
-`;
-
-const MobileContact = styled(Link)`
-  text-decoration: none;
-  text-align: center;
-  color: #fff;
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.accent};
-  margin-top: 4px;
 `;
 
 export const SiteHeader = ({ isDark, onToggleTheme }: SiteHeaderProps) => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 860) setOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <HeaderBar>
       <Inner>
-        <Brand to="/" onClick={() => setOpen(false)}>
-          {profile.firstName}
-          <span>.</span>
+        <Brand to="/" aria-label={`${profile.fullName}, home`}>
+          {profile.fullName}
         </Brand>
 
-        <DesktopNav aria-label="Primary">
-          {navItems.map((item) => (
-            <NavItem key={item.path} to={item.path} end={item.path === "/"}>
-              {item.label}
-            </NavItem>
-          ))}
-        </DesktopNav>
+        <Right>
+          <DesktopNav aria-label="Primary">
+            {navItems.map((item) => (
+              <NavItem key={item.path} to={item.path}>
+                {item.label}
+              </NavItem>
+            ))}
+          </DesktopNav>
 
-        <Actions>
-          <ContactCta to="/contact">Let's talk</ContactCta>
-          <IconButton
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={!isDark}
-          >
-            <FontAwesomeIcon icon={faLightbulb} />
-          </IconButton>
-          <MenuButton
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <FontAwesomeIcon icon={open ? faXmark : faBars} />
-          </MenuButton>
-        </Actions>
+          <Buttons>
+            <IconButton
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDark ? "Light theme" : "Dark theme"}
+            >
+              <FontAwesomeIcon icon={isDark ? faSun : faMoon} />
+            </IconButton>
+            <MenuButton
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((value) => !value)}
+            >
+              <FontAwesomeIcon icon={open ? faXmark : faBars} />
+            </MenuButton>
+          </Buttons>
+        </Right>
       </Inner>
 
-      <MobilePanel $open={open}>
-        {navItems.map((item) => (
-          <MobileLink
-            key={item.path}
-            to={item.path}
-            end={item.path === "/"}
-            onClick={() => setOpen(false)}
-          >
-            {item.label}
-          </MobileLink>
-        ))}
-        <MobileContact to="/contact" onClick={() => setOpen(false)}>
-          Let's talk
-        </MobileContact>
-      </MobilePanel>
+      {open ? (
+        <MobilePanel id="mobile-nav" aria-label="Mobile">
+          {navItems.map((item) => (
+            <MobileLink key={item.path} to={item.path}>
+              {item.label}
+            </MobileLink>
+          ))}
+        </MobilePanel>
+      ) : null}
     </HeaderBar>
   );
 };

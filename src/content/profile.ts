@@ -3,23 +3,27 @@ import type { ProfileContent } from "@/types";
 export const profile: ProfileContent = {
   firstName: "Saijeet",
   fullName: "Saijeet Upadhyay",
-  role: "Senior Frontend Developer · Project Lead",
+  jobTitle: "Senior Frontend Developer and Project Lead",
   email: "saijeet2022@gmail.com",
   location: "Kathmandu, Nepal",
-  tagline:
-    "Senior frontend developer and project lead — crafting UI, shipping interfaces, and owning delivery from scope to launch.",
-  heroTitle: "Saijeet Upadhyay",
-  heroSubtitle: "Senior Frontend Developer · UI · Project Lead",
-  heroDescription:
-    "I build clean, modern interfaces and lead the projects that ship them. As a senior frontend developer (since 2024) I care about layout, interaction, and performance; as a project lead I own scope, communication, and delivery. Based in Kathmandu, I’ve shaped UI and led production builds across travel, education, and agency brands — with 50+ websites shipped over 4 years.",
-  aboutTitle: "About",
-  aboutDescription:
-    "I'm a senior frontend developer (since 2024) and project lead who treats UI as part of the product, not an afterthought. I design and implement interfaces people actually enjoy using — clear hierarchy, responsive layouts, thoughtful motion — then lead the work through to launch. Over 4 years I’ve worked on 50+ websites, including many additional travel sites beyond the featured case studies (names vary across white-label and client delivery). Day to day that means React and modern frontend stacks (including Tailwind CSS and styled-components), custom WordPress themes with JS and SCSS, and a pixel-perfect design-to-development workflow from Figma to production UI. I work with Microsoft Azure, manage delivery in Basecamp, and stay aligned with teams on Slack. SEO and site optimization have been a stronger focus mainly from 2026. Coffee keeps the focus sharp. Design sense keeps the details honest. If you need someone who can both build the frontend and lead the project, let's talk.",
-  resumeTitle: "Resume",
-  resumeBriefTitle: "Saijeet Upadhyay",
-  resumeBriefSubtitle: "Senior Frontend Developer, UI & Project Lead",
-  resumeBriefDescription:
-    "Senior frontend developer since 2024. I craft frontend experiences and UI with care — including pixel-perfect design-to-development delivery — then lead projects from scope to ship. 50+ websites over 4 years, many in travel, plus solid delivery and SEO focus mainly from 2026.",
-  contactTitle: "Contact",
-  projectsTitle: "Projects",
+  company: "Last Door",
+  companyUrl: "https://lastdoorsolutions.com/",
+  heroHeadline: "I build websites and lead the projects that ship them.",
+  heroIntro:
+    "I'm a senior frontend developer at Last Door in Kathmandu. Over the past four years I've worked on more than 50 websites for travel companies, schools and agencies in Nepal, Hong Kong, the US and Australia. Most are custom WordPress themes; some are React. On many of them I've also been the project lead, from first call to launch.",
+  facts: [
+    { label: "Currently", value: "Senior Frontend Developer at Last Door" },
+    { label: "Work", value: "WordPress themes, React, project delivery" },
+    { label: "Based in", value: "Kathmandu, working remotely with clients abroad" },
+  ],
+  aboutIntro:
+    "I build websites, mostly for travel companies, and more and more often I lead the projects too.",
+  aboutBody: [
+    "I joined Last Door as an intern in June 2022 and have stayed since. I started out building small page modules in HTML, SCSS and JavaScript. Today I lead client projects and own the frontend from setup to launch.",
+    "A lot of my work is for the travel industry: trekking, expedition and rafting companies in Nepal. Alongside that I've built for a debate school in Hong Kong, agencies in Kathmandu, and white-label clients in the US and Australia. That adds up to more than 50 sites. The usual stack is a custom WordPress theme (ACF, custom post types, vanilla JavaScript and SCSS), and React when a project needs it. I also moved two agency sites from Gatsby to React.",
+    "On the projects I lead, I set up the build, talk to the client, plan the work in Basecamp and make sure it ships. Since 2026 I've also been doing SEO work: site structure, metadata and performance.",
+    "I studied IT at the University of Wolverhampton (2020 to 2022). Outside work I've been training at the gym for six years, and I'm rarely far from a coffee.",
+  ],
+  resumeIntro:
+    "Four years at Last Door, from intern to senior frontend developer and project lead. More than 50 websites, mostly custom WordPress themes, many of them for travel companies.",
 };

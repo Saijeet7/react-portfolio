@@ -10,4 +10,5 @@ export {
   featuredProjects,
   archiveProjects,
   getProjectBySlug,
+  homeProjects,
 } from "./projects";

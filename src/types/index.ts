@@ -1,33 +1,31 @@
 export interface NavItem {
   label: string;
   path: string;
-  icon: "home" | "user" | "file" | "code" | "envelope";
 }
 
 export interface SocialLink {
   label: string;
   href: string;
+  handle: string;
   icon: "twitter" | "instagram" | "linkedin" | "github";
 }
 
 export interface ProfileContent {
   firstName: string;
   fullName: string;
-  role: string;
+  /** Short job title used in headers, schema and meta. */
+  jobTitle: string;
   email: string;
   location: string;
-  tagline: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  heroDescription: string;
-  aboutTitle: string;
-  aboutDescription: string;
-  resumeTitle: string;
-  resumeBriefTitle: string;
-  resumeBriefSubtitle: string;
-  resumeBriefDescription: string;
-  contactTitle: string;
-  projectsTitle: string;
+  company: string;
+  companyUrl: string;
+  heroHeadline: string;
+  heroIntro: string;
+  /** Label/value pairs shown under the hero. */
+  facts: { label: string; value: string }[];
+  aboutIntro: string;
+  aboutBody: string[];
+  resumeIntro: string;
 }
 
 export interface EducationItem {
@@ -42,13 +40,14 @@ export interface ExperienceItem {
   title: string;
   type: string;
   period: string;
+  location?: string;
   description: string;
   highlights?: string[];
 }
 
-export interface SkillItem {
-  name: string;
-  category: "frontend" | "tools" | "other";
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export interface CertificationItem {
@@ -64,6 +63,7 @@ export interface ProjectItem {
   id: string;
   slug: string;
   title: string;
+  sector: string;
   year: string;
   summary: string;
   overview: string;
@@ -86,6 +86,8 @@ export interface SeoDefaults {
   defaultDescription: string;
   twitterHandle: string;
   ogImage: string;
+  ogImageAlt: string;
+  locale: string;
 }
 
 export type ThemeMode = "dark" | "light";

@@ -1,21 +1,44 @@
 import { DocumentHead } from "@/components/seo/DocumentHead";
-import { IntroText } from "@/components/content/IntroText";
-import { SectionTitle } from "@/components/content/SectionTitle";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { ConfidentialWorkNote } from "@/components/projects/ConfidentialWorkNote";
-import { archiveProjects, featuredProjects, profile } from "@/content";
+import {
+  PageHeader,
+  Section,
+  SectionHeading,
+} from "@/components/ui/Primitives";
+import { archiveProjects, featuredProjects } from "@/content";
+import { breadcrumbJsonLd, projectListJsonLd } from "@/utils/seo";
 
 export const ProjectsPage = () => (
   <>
     <DocumentHead
-      title="Projects"
-      description="Featured client work, UI builds, and selected projects by Saijeet Upadhyay — frontend developer, UI, and project lead."
+      title="Work"
+      description="Client websites by Saijeet Upadhyay for travel, education and agency brands in Nepal and abroad: custom WordPress themes, React builds and project leadership."
       path="/project"
+      jsonLd={[
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/project" },
+        ]),
+        projectListJsonLd(featuredProjects),
+      ]}
     />
-    <IntroText text={profile.tagline} />
-    <SectionTitle title={profile.projectsTitle} />
-    <ProjectList title="Featured" projects={featuredProjects} />
-    <ConfidentialWorkNote />
-    <ProjectList title="More work" projects={archiveProjects} />
+    <PageHeader
+      kicker="Work"
+      title="Client projects"
+      lead="Websites I've built or led at Last Door since 2022, mostly for travel companies in Nepal, plus schools and agencies."
+    />
+
+    <ProjectList projects={featuredProjects} />
+
+    <Section aria-labelledby="more-heading" style={{ marginTop: 80 }}>
+      <SectionHeading id="more-heading" title="Not listed here" />
+      <ConfidentialWorkNote />
+    </Section>
+
+    <Section aria-labelledby="side-heading">
+      <SectionHeading id="side-heading" title="Side projects" />
+      <ProjectList projects={archiveProjects} columns={3} />
+    </Section>
   </>
 );

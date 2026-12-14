@@ -1,123 +1,117 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faArrowUpRightFromSquare, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import type { ProjectItem } from "@/types";
+import {
+  ButtonRow,
+  MetaList,
+  PrimaryAnchor,
+  SecondaryAnchor,
+} from "@/components/ui/Primitives";
 
 const Back = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
+  margin-top: 40px;
+  font-size: 0.9rem;
   color: ${({ theme }) => theme.muted};
   text-decoration: none;
-  font-family: "Manrope", sans-serif;
-  font-weight: 600;
-  margin-bottom: 24px;
 
   &:hover {
-    color: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.fontColor};
   }
 `;
 
-const HeroImage = styled.img`
+const Header = styled.header`
+  padding: 32px 0 40px;
+  max-width: 760px;
+
+  p.sector {
+    font-size: 0.9rem;
+    color: ${({ theme }) => theme.muted};
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    letter-spacing: -0.03em;
+  }
+
+  p.summary {
+    margin-top: 16px;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: ${({ theme }) => theme.fontColorLight};
+  }
+`;
+
+const Hero = styled.img`
   width: 100%;
-  border-radius: 20px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  margin-bottom: 28px;
-`;
-
-const Title = styled.h1`
-  font-family: "Futura", sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  font-weight: 700;
-  margin-bottom: 8px;
-`;
-
-const Role = styled.p`
-  color: ${({ theme }) => theme.accent};
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  margin-bottom: 20px;
-`;
-
-const Block = styled.section`
-  margin-bottom: 28px;
-`;
-
-const Heading = styled.h2`
-  font-family: "Futura", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-`;
-
-const Text = styled.p`
-  color: ${({ theme }) => theme.fontColorLight};
-  font-family: "Manrope", sans-serif;
-  line-height: 1.6;
-`;
-
-const List = styled.ul`
-  display: grid;
-  gap: 8px;
-  padding-left: 18px;
-  list-style: disc;
-
-  li {
-    color: ${({ theme }) => theme.fontColorLight};
-    font-family: "Manrope", sans-serif;
-    line-height: 1.5;
-  }
-`;
-
-const Chips = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-`;
-
-const Chip = styled.span`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 30px;
-  border-radius: 999px;
-  padding: 0 14px;
-  font-size: 0.85rem;
-  line-height: 1;
-  white-space: nowrap;
-  font-family: "Manrope", sans-serif;
-  font-weight: 600;
+  object-position: top;
+  border-radius: 8px;
+  border: 1px solid ${({ theme }) => theme.cardBorder};
   background: ${({ theme }) => theme.surfaceElevated};
 `;
 
-const Actions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 8px;
+const Body = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 72px;
+  margin-top: 56px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
 `;
 
-const Action = styled.a`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #fff;
-  background: ${({ theme }) => theme.accent};
-  text-decoration: none;
-  font-family: "Manrope", sans-serif;
-  font-weight: 700;
-  padding: 12px 20px;
-  border-radius: 999px;
-  transition: background 0.2s ease;
+const Content = styled.div`
+  display: grid;
+  gap: 40px;
+  max-width: 640px;
 
-  &:hover {
-    background: ${({ theme }) => theme.accentHover};
+  h2 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
   }
+
+  p,
+  li {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: ${({ theme }) => theme.fontColorLight};
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  li::marker {
+    color: ${({ theme }) => theme.muted};
+  }
+`;
+
+const Aside = styled.aside`
+  align-self: start;
+  position: sticky;
+  top: 96px;
+
+  ${MetaList} > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  @media (max-width: 860px) {
+    position: static;
+    order: -1;
+  }
+`;
+
+const Actions = styled(ButtonRow)`
+  margin-top: 24px;
 `;
 
 interface ProjectDetailViewProps {
@@ -126,68 +120,87 @@ interface ProjectDetailViewProps {
 
 export const ProjectDetailView = ({ project }: ProjectDetailViewProps) => (
   <article>
-    <Back to="/project">
-      <FontAwesomeIcon icon={faArrowLeft} />
-      Back to projects
-    </Back>
-    <HeroImage
+    <Back to="/project">← All projects</Back>
+
+    <Header>
+      <p className="sector">{project.sector}</p>
+      <h1>{project.title}</h1>
+      <p className="summary">{project.summary}</p>
+    </Header>
+
+    <Hero
       src={project.image}
       alt={project.imageAlt}
-      width={960}
-      height={540}
-      fetchPriority="high"
+      width={1280}
+      height={720}
+      {...{ fetchpriority: "high" }}
     />
-    <Title>{project.title}</Title>
-    <Role>
-      {project.role} · {project.year}
-    </Role>
 
-    <Block>
-      <Heading>Overview</Heading>
-      <Text>{project.overview}</Text>
-    </Block>
+    <Body>
+      <Content>
+        <section>
+          <h2>Overview</h2>
+          <p>{project.overview}</p>
+        </section>
 
-    <Block>
-      <Heading>Technology stack</Heading>
-      <Chips>
-        {project.stack.map((tech) => (
-          <Chip key={tech}>{tech}</Chip>
-        ))}
-      </Chips>
-    </Block>
+        <section>
+          <h2>What I did</h2>
+          <ul>
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </section>
 
-    <Block>
-      <Heading>Key features</Heading>
-      <List>
-        {project.features.map((feature) => (
-          <li key={feature}>{feature}</li>
-        ))}
-      </List>
-    </Block>
+        <section>
+          <h2>The challenge</h2>
+          <p>{project.challenges}</p>
+        </section>
 
-    <Block>
-      <Heading>Challenges</Heading>
-      <Text>{project.challenges}</Text>
-    </Block>
+        <section>
+          <h2>How I approached it</h2>
+          <p>{project.solutions}</p>
+        </section>
+      </Content>
 
-    <Block>
-      <Heading>Solutions</Heading>
-      <Text>{project.solutions}</Text>
-    </Block>
-
-    <Actions>
-      {project.live ? (
-        <Action href={project.live} target="_blank" rel="noopener noreferrer">
-          <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-          Live demo
-        </Action>
-      ) : null}
-      {project.github ? (
-        <Action href={project.github} target="_blank" rel="noopener noreferrer">
-          <FontAwesomeIcon icon={faGithub} />
-          GitHub
-        </Action>
-      ) : null}
-    </Actions>
+      <Aside>
+        <MetaList>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{project.stack.join(", ")}</dd>
+          </div>
+        </MetaList>
+        {project.live || project.github ? (
+          <Actions>
+            {project.live ? (
+              <PrimaryAnchor
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit site ↗
+              </PrimaryAnchor>
+            ) : null}
+            {project.github ? (
+              <SecondaryAnchor
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source code
+              </SecondaryAnchor>
+            ) : null}
+          </Actions>
+        ) : null}
+      </Aside>
+    </Body>
   </article>
 );

@@ -23,6 +23,12 @@ const ProjectDetailPage = lazy(() =>
 const ContactPage = lazy(() =>
   import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })),
 );
+const GymPage = lazy(() =>
+  import("@/pages/GymPage").then((m) => ({ default: m.GymPage })),
+);
+const NotFoundPage = lazy(() =>
+  import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })),
+);
 
 const withSuspense = (element: ReactNode) => (
   <Suspense fallback={<PageSkeleton />}>{element}</Suspense>
@@ -39,6 +45,8 @@ const router = createBrowserRouter([
       { path: "project", element: withSuspense(<ProjectsPage />) },
       { path: "project/:slug", element: withSuspense(<ProjectDetailPage />) },
       { path: "contact", element: withSuspense(<ContactPage />) },
+      { path: "gym", element: withSuspense(<GymPage />) },
+      { path: "*", element: withSuspense(<NotFoundPage />) },
     ],
   },
 ]);

@@ -1,86 +1,64 @@
 import styled from "styled-components";
-import { motion } from "framer-motion";
 import type { ExperienceItem } from "@/types";
 
-const Timeline = styled.div`
+export const ResumeRow = styled.div`
   display: grid;
-  gap: 28px;
-  margin-bottom: 48px;
-  position: relative;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
 
-  &::before {
-    content: "";
-    position: absolute;
-    left: 8px;
-    top: 6px;
-    bottom: 6px;
-    width: 2px;
-    background: linear-gradient(
-      180deg,
-      ${({ theme }) => theme.accent},
-      transparent
-    );
+  &:first-child {
+    border-top: 1px solid ${({ theme }) => theme.cardBorder};
   }
-`;
 
-const Item = styled(motion.article)`
-  padding-left: 36px;
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 8px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.accent};
-    box-shadow: 0 0 0 4px ${({ theme }) => theme.surface};
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
-`;
 
-const Eyebrow = styled.p`
-  font-family: "Manrope", sans-serif;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: ${({ theme }) => theme.muted};
-  margin-bottom: 6px;
-`;
+  .when {
+    color: ${({ theme }) => theme.muted};
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
 
-const Title = styled.h3`
-  font-family: "Futura", sans-serif;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 700;
-  margin-bottom: 4px;
-`;
+  h3 {
+    font-size: 1.1rem;
+  }
 
-const Meta = styled.p`
-  color: ${({ theme }) => theme.accent};
-  font-family: "Manrope", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-`;
+  .where {
+    margin-top: 4px;
+    color: ${({ theme }) => theme.fontColorLight};
+    font-size: 0.95rem;
+  }
 
-const Description = styled.p`
-  color: ${({ theme }) => theme.fontColorLight};
-  font-family: "Manrope", sans-serif;
-  line-height: 1.55;
-  margin-bottom: 10px;
-`;
+  p.desc {
+    margin-top: 14px;
+    color: ${({ theme }) => theme.fontColorLight};
+    line-height: 1.7;
+  }
 
-const List = styled.ul`
-  display: grid;
-  gap: 6px;
-  padding-left: 18px;
-  list-style: disc;
+  ul {
+    margin-top: 14px;
+    display: grid;
+    gap: 6px;
+    padding-left: 20px;
+    list-style: disc;
+  }
 
   li {
     color: ${({ theme }) => theme.fontColorLight};
-    font-family: "Manrope", sans-serif;
-    line-height: 1.45;
+    line-height: 1.6;
+  }
+
+  li::marker {
+    color: ${({ theme }) => theme.muted};
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 `;
 
@@ -89,40 +67,30 @@ interface ExperienceTimelineProps {
 }
 
 export const ExperienceTimeline = ({ items }: ExperienceTimelineProps) => (
-  <section aria-labelledby="experience-heading">
-    <SectionHeading id="experience-heading">Experience</SectionHeading>
-    <Timeline>
-      {items.map((item, index) => (
-        <Item
-          key={`${item.company}-${item.title}-${item.period}`}
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.35, delay: index * 0.05 }}
-        >
-          <Eyebrow>
-            {item.type} · {item.period}
-          </Eyebrow>
-          <Title>{item.title}</Title>
-          <Meta>{item.company}</Meta>
-          <Description>{item.description}</Description>
-          {item.highlights ? (
-            <List>
+  <div>
+    {items.map((item) => (
+      <ResumeRow key={`${item.title}-${item.period}`}>
+        <div className="when">
+          {item.period}
+          <br />
+          {item.type}
+        </div>
+        <div>
+          <h3>{item.title}</h3>
+          <p className="where">
+            {item.company}
+            {item.location ? ` · ${item.location}` : ""}
+          </p>
+          <p className="desc">{item.description}</p>
+          {item.highlights?.length ? (
+            <ul>
               {item.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
               ))}
-            </List>
+            </ul>
           ) : null}
-        </Item>
-      ))}
-    </Timeline>
-  </section>
+        </div>
+      </ResumeRow>
+    ))}
+  </div>
 );
-
-const SectionHeading = styled.h2`
-  font-family: "Futura", sans-serif;
-  font-size: clamp(1.4rem, 2vw, 1.8rem);
-  font-weight: 700;
-  margin-bottom: 24px;
-  text-transform: uppercase;
-`;
