@@ -1,3 +1,9 @@
+# BEGIN LDS upload progress off (PHP security advice, Oct 2026)
+<IfModule LiteSpeed>
+php_value session.upload_progress.enabled 0
+</IfModule>
+# END LDS upload progress off
+
 Options -Indexes
 DirectoryIndex index.html
 DirectorySlash Off
@@ -49,3 +55,10 @@ ErrorDocument 404 /_pages/404.html
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php84” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php84 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
