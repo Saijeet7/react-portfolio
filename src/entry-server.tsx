@@ -53,9 +53,7 @@ export const render = async (path: string) => {
     );
     const { helmet } = helmetContext;
     const head = helmet
-      ? [helmet.title, helmet.meta, helmet.link, helmet.script]
-          .map(String)
-          .join("\n    ")
+      ? [helmet.title, helmet.meta, helmet.link, helmet.script].map(String).join("\n    ")
       : "";
     return { html, head, styles: sheet.getStyleTags() };
   } finally {

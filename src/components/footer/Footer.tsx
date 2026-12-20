@@ -4,13 +4,13 @@ import { profile } from "@/content";
 import { socialLinks } from "@/constants";
 
 const FooterWrap = styled.footer`
-  border-top: 1px solid ${({ theme }) => theme.cardBorder};
+  font-weight: 450;
 `;
 
 const Inner = styled.div`
-  width: min(1080px, 100%);
+  width: min(1288px, 100%);
   margin: 0 auto;
-  padding: 40px 24px 48px;
+  padding: 24px 32px 48px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -18,8 +18,8 @@ const Inner = styled.div`
   font-size: 0.9rem;
   color: ${({ theme }) => theme.muted};
 
-  @media (max-width: 520px) {
-    padding: 32px 20px 40px;
+  @media (max-width: 720px) {
+    padding: 20px 20px 40px;
   }
 `;
 

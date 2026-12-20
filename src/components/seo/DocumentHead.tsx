@@ -32,9 +32,7 @@ export const DocumentHead = ({
       <meta
         name="robots"
         content={
-          seo.noIndex
-            ? "noindex, nofollow"
-            : "index, follow, max-image-preview:large"
+          seo.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large"
         }
       />
 

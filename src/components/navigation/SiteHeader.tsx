@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import styled from "styled-components";
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "@/components/ui/Icons";
+import { CloseIcon, LogoMark, MenuIcon, MoonIcon, SunIcon } from "@/components/ui/Icons";
 import { navItems } from "@/constants";
 import { profile } from "@/content";
 
@@ -15,28 +15,30 @@ const HeaderBar = styled.header`
   top: 0;
   z-index: 100;
   background: ${({ theme }) => theme.glass};
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
+  backdrop-filter: blur(14px);
 `;
 
 const Inner = styled.div`
-  width: min(1080px, 100%);
+  width: min(1288px, 100%);
   margin: 0 auto;
-  padding: 0 24px;
-  height: 64px;
+  padding: 0 32px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
 
-  @media (max-width: 520px) {
+  @media (max-width: 720px) {
     padding: 0 20px;
   }
 `;
 
 const Brand = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: none;
   color: ${({ theme }) => theme.fontColor};
@@ -45,13 +47,13 @@ const Brand = styled(Link)`
 const Right = styled.div`
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 16px;
 `;
 
 const DesktopNav = styled.nav`
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 4px;
 
   @media (max-width: 720px) {
     display: none;
@@ -59,22 +61,30 @@ const DesktopNav = styled.nav`
 `;
 
 const NavItem = styled(NavLink)`
+  padding: 8px 16px;
+  border-radius: 999px;
   text-decoration: none;
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: ${({ theme }) => theme.muted};
-  transition: color 0.15s ease;
+  color: ${({ theme }) => theme.fontColorLight};
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
-  &:hover,
+  &:hover {
+    color: ${({ theme }) => theme.fontColor};
+  }
+
   &.active {
     color: ${({ theme }) => theme.fontColor};
+    background: ${({ theme }) => theme.accentSoft};
   }
 `;
 
 const IconButton = styled.button`
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1px solid ${({ theme }) => theme.cardBorder};
   background: transparent;
   color: ${({ theme }) => theme.fontColor};
@@ -113,10 +123,11 @@ const MobilePanel = styled.nav`
 
 const MobileLink = styled(NavLink)`
   text-decoration: none;
-  font-size: 1.05rem;
+  font-size: 1.75rem;
   font-weight: 500;
+  letter-spacing: -0.03em;
   color: ${({ theme }) => theme.fontColorLight};
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
 
   &:last-child {
@@ -138,13 +149,14 @@ export const SiteHeader = ({ isDark, onToggleTheme }: SiteHeaderProps) => {
     <HeaderBar>
       <Inner>
         <Brand to="/" aria-label={`${profile.fullName}, home`}>
+          <LogoMark />
           {profile.fullName}
         </Brand>
 
         <Right>
           <DesktopNav aria-label="Primary">
             {navItems.map((item) => (
-              <NavItem key={item.path} to={item.path}>
+              <NavItem key={item.path} to={item.path} viewTransition>
                 {item.label}
               </NavItem>
             ))}
@@ -175,7 +187,7 @@ export const SiteHeader = ({ isDark, onToggleTheme }: SiteHeaderProps) => {
       {open ? (
         <MobilePanel id="mobile-nav" aria-label="Mobile">
           {navItems.map((item) => (
-            <MobileLink key={item.path} to={item.path}>
+            <MobileLink key={item.path} to={item.path} viewTransition>
               {item.label}
             </MobileLink>
           ))}

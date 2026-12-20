@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import type { ProjectItem } from "@/types";
 import { srcSet } from "@/utils/images";
+import { ArrowIcon } from "@/components/ui/Icons";
 import {
   ButtonRow,
   MetaList,
@@ -11,8 +12,7 @@ import {
 
 const Back = styled(Link)`
   display: inline-block;
-  margin-top: 40px;
-  font-size: 0.9rem;
+  margin-top: 48px;
   color: ${({ theme }) => theme.muted};
   text-decoration: none;
 
@@ -22,23 +22,23 @@ const Back = styled(Link)`
 `;
 
 const Header = styled.header`
-  padding: 32px 0 40px;
-  max-width: 760px;
+  padding: 40px 0 56px;
 
   p.sector {
-    font-size: 0.9rem;
     color: ${({ theme }) => theme.muted};
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
 
   h1 {
-    font-size: clamp(2rem, 4.4vw, 3rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
   }
 
   p.summary {
-    margin-top: 16px;
-    font-size: 1.125rem;
+    margin-top: 24px;
+    max-width: 620px;
+    font-size: 1.1875rem;
     line-height: 1.65;
     color: ${({ theme }) => theme.fontColorLight};
   }
@@ -49,16 +49,22 @@ const Hero = styled.img`
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top;
-  border-radius: 8px;
-  border: 1px solid ${({ theme }) => theme.cardBorder};
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px ${({ theme }) => theme.cardBorder};
+
+  @media (max-width: 720px) {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+  }
+
   background: ${({ theme }) => theme.surfaceElevated};
 `;
 
 const Body = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 72px;
-  margin-top: 56px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 96px;
+  margin-top: 80px;
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
@@ -68,18 +74,18 @@ const Body = styled.div`
 
 const Content = styled.div`
   display: grid;
-  gap: 40px;
-  max-width: 640px;
+  gap: 56px;
+  max-width: 720px;
 
   h2 {
-    font-size: 1.05rem;
-    margin-bottom: 12px;
+    font-size: 1.625rem;
+    margin-bottom: 16px;
   }
 
   p,
   li {
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: 1.125rem;
+    line-height: 1.7;
     color: ${({ theme }) => theme.fontColorLight};
   }
 
@@ -115,13 +121,54 @@ const Actions = styled(ButtonRow)`
   margin-top: 24px;
 `;
 
+const Next = styled(Link)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 112px;
+  padding: 40px 0;
+  border-top: 1px solid ${({ theme }) => theme.fontColor};
+  text-decoration: none;
+
+  .label {
+    grid-column: 1 / -1;
+    color: ${({ theme }) => theme.muted};
+  }
+
+  .name {
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  svg {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(8px);
+  }
+
+  @media (max-width: 720px) {
+    margin-top: 64px;
+  }
+`;
+
 interface ProjectDetailViewProps {
   project: ProjectItem;
+  /** Offered at the end of the page. */
+  next: ProjectItem;
 }
 
-export const ProjectDetailView = ({ project }: ProjectDetailViewProps) => (
+export const ProjectDetailView = ({ project, next }: ProjectDetailViewProps) => (
   <article>
-    <Back to="/project">← All projects</Back>
+    <Back to="/project" viewTransition>
+      ← All projects
+    </Back>
 
     <Header>
       <p className="sector">{project.sector}</p>
@@ -132,7 +179,7 @@ export const ProjectDetailView = ({ project }: ProjectDetailViewProps) => (
     <Hero
       src={project.image}
       srcSet={srcSet("wide", project.imageName)}
-      sizes="(max-width: 1080px) calc(100vw - 40px), 1032px"
+      sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1288px) calc(100vw - 64px), 1224px"
       alt={project.imageAlt}
       width={1280}
       height={720}
@@ -205,5 +252,11 @@ export const ProjectDetailView = ({ project }: ProjectDetailViewProps) => (
         ) : null}
       </Aside>
     </Body>
+
+    <Next to={`/project/${next.slug}`} viewTransition>
+      <span className="label">Next project</span>
+      <span className="name">{next.title}</span>
+      <ArrowIcon />
+    </Next>
   </article>
 );

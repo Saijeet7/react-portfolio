@@ -3,9 +3,9 @@ import type { ExperienceItem } from "@/types";
 
 export const ResumeRow = styled.div`
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 32px;
-  padding: 28px 0;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  padding: 36px 0;
   border-bottom: 1px solid ${({ theme }) => theme.cardBorder};
 
   &:first-child {
@@ -19,18 +19,20 @@ export const ResumeRow = styled.div`
 
   .when {
     color: ${({ theme }) => theme.muted};
-    font-size: 0.925rem;
     line-height: 1.5;
   }
 
+  > div:last-child {
+    max-width: 720px;
+  }
+
   h3 {
-    font-size: 1.1rem;
+    font-size: 1.375rem;
   }
 
   .where {
     margin-top: 4px;
     color: ${({ theme }) => theme.fontColorLight};
-    font-size: 0.95rem;
   }
 
   p.desc {

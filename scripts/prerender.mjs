@@ -12,13 +12,17 @@ if (!font || !cssFile) throw new Error("font or stylesheet missing from dist/ass
 
 // The stylesheet is tiny (the fonts), so it goes in the page instead of holding it up.
 const css = (await readFile(`dist/assets/${cssFile}`, "utf8")).trim();
-// The app's script only adds behaviour to finished HTML, so the text and pictures go first.
 const appScript = template.match(/<script type="module"[^>]*><\/script>/)?.[0];
 if (!appScript) throw new Error("app script missing from index.html");
 
+// The app's script only adds behaviour to finished HTML, so it waits for the first paint, or two
+// seconds after loading if the browser never reports one.
+const appSrc = appScript.match(/src="([^"]+)"/)[1];
+const loader = `(()=>{let on;const go=()=>{if(on)return;on=1;const s=document.createElement("script");s.type="module";s.src="${appSrc}";document.head.append(s)};try{new PerformanceObserver((l,o)=>{if(l.getEntriesByName("first-contentful-paint").length){o.disconnect();go()}}).observe({type:"paint",buffered:true})}catch{go()}addEventListener("load",()=>setTimeout(go,2000))})()`;
+
 const base = template
   .replace(appScript, "")
-  .replace("</body>", () => `  ${appScript.replace("<script ", '<script fetchpriority="low" ')}\n  </body>`)
+  .replace("</body>", () => `  <script>${loader}</script>\n  </body>`)
   .replace(/\s*<link rel="stylesheet"[^>]*>/, "")
   .replace("</head>", () => `  <style>${css}</style>\n  </head>`);
 
@@ -52,13 +56,15 @@ for (const { path } of pages) {
   await writeFile(file, page);
 }
 
-// The security policy allows the one inline script by its fingerprint.
+// The security policy allows the two inline scripts by their fingerprints.
 const inline = template.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 if (!inline) throw new Error("theme script missing from index.html");
-const hash = `sha256-${createHash("sha256").update(inline).digest("base64")}`;
+const hashes = [inline, loader].map(
+  (script) => `'sha256-${createHash("sha256").update(script).digest("base64")}'`,
+);
 await writeFile(
   "dist/.htaccess",
-  put(await readFile("dist/.htaccess", "utf8"), "THEME_SCRIPT_HASH", hash),
+  put(await readFile("dist/.htaccess", "utf8"), "'INLINE_SCRIPTS'", hashes.join(" ")),
 );
 
 const today = new Date().toISOString().slice(0, 10);

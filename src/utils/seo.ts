@@ -26,9 +26,7 @@ export const buildPageSeo = ({
   image,
   noIndex = false,
 }: BuildPageSeoArgs) => ({
-  title: title
-    ? `${title} · ${seoDefaults.siteName}`
-    : seoDefaults.defaultTitle,
+  title: title ? `${title} · ${seoDefaults.siteName}` : seoDefaults.defaultTitle,
   description: truncate(description ?? seoDefaults.defaultDescription),
   canonical: absoluteUrl(path),
   image: image
@@ -72,11 +70,16 @@ export const personJsonLd = () => ({
     "WordPress theme development",
     "React",
     "JavaScript",
+    "PHP",
+    "Laravel",
+    "Web application development",
     "TypeScript",
     "SCSS",
     "Web accessibility",
     "Search engine optimization",
     "Project management",
+    "AI-assisted development",
+    "Prompt engineering",
   ],
   sameAs: socialLinks.map((link) => link.href),
 });

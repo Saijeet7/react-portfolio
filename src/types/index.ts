@@ -21,10 +21,11 @@ export interface ProfileContent {
   companyUrl: string;
   heroHeadline: string;
   heroIntro: string;
-  /** Label/value pairs shown under the hero. */
-  facts: { label: string; value: string }[];
   aboutIntro: string;
   aboutBody: string[];
+  /** The "Working with AI" section on the home page. */
+  aiIntro: string;
+  aiTools: { name: string; use: string }[];
   resumeIntro: string;
 }
 
@@ -113,5 +114,10 @@ export interface AppTheme {
   glass: string;
   cardBorder: string;
   navBg: string;
+  /** A dark area in both themes, and what is drawn on it. */
+  band: string;
+  bandText: string;
+  bandMuted: string;
+  bandLine: string;
   mesh: string;
 }

@@ -23,7 +23,7 @@ for (const file of await readdir(source)) {
       width: cropWidth,
       height: Math.min(height, Math.round(cropWidth / 1.6)),
     };
-    for (const size of [240, 400, 660, 1000]) {
+    for (const size of [400, 660, 1000, 1200]) {
       const w = Math.min(size, cropWidth);
       await sharp(`${source}/${file}`)
         .extract(crop)

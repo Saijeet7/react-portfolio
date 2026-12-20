@@ -11,13 +11,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/ui/Primitives";
-import {
-  certifications,
-  education,
-  experience,
-  profile,
-  skills,
-} from "@/content";
+import { certifications, education, experience, profile, skills } from "@/content";
 import { RESUME_PDF_PATH, socialLinks } from "@/constants";
 import { breadcrumbJsonLd } from "@/utils/seo";
 
@@ -36,18 +30,11 @@ export const ResumePage = () => (
     />
     <PageHeader kicker="Resume" title={profile.fullName} lead={profile.resumeIntro}>
       <ButtonRow style={{ marginTop: 28 }}>
-        <PrimaryAnchor
-          href={RESUME_PDF_PATH}
-          download="Saijeet-Upadhyay-Resume.pdf"
-        >
+        <PrimaryAnchor href={RESUME_PDF_PATH} download="Saijeet-Upadhyay-Resume.pdf">
           Download PDF
         </PrimaryAnchor>
         {linkedIn ? (
-          <SecondaryAnchor
-            href={linkedIn.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <SecondaryAnchor href={linkedIn.href} target="_blank" rel="noopener noreferrer">
             LinkedIn profile
           </SecondaryAnchor>
         ) : null}

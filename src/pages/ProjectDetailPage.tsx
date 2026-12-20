@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { DocumentHead } from "@/components/seo/DocumentHead";
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
-import { getProjectBySlug } from "@/content";
+import { getNextProject, getProjectBySlug } from "@/content";
 import { breadcrumbJsonLd, projectJsonLd, truncate } from "@/utils/seo";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
@@ -31,7 +31,7 @@ export const ProjectDetailPage = () => {
           projectJsonLd(project),
         ]}
       />
-      <ProjectDetailView project={project} />
+      <ProjectDetailView project={project} next={getNextProject(project)} />
     </>
   );
 };

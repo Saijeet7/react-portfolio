@@ -33,7 +33,7 @@ def clean(text: str) -> str:
 
 
 def section(pdf: CV, title: str) -> None:
-    pdf.ln(2)
+    pdf.ln(1.6)
     pdf.set_font("Helvetica", "B", 10.5)
     pdf.set_text_color(*ACCENT)
     pdf.cell(0, 5.5, title.upper(), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -41,7 +41,7 @@ def section(pdf: CV, title: str) -> None:
     pdf.set_line_width(0.4)
     y = pdf.get_y()
     pdf.line(pdf.l_margin, y, pdf.w - pdf.r_margin, y)
-    pdf.ln(2)
+    pdf.ln(1.6)
     pdf.set_text_color(*INK)
 
 
@@ -145,21 +145,21 @@ def project_entry(pdf: CV, title: str, detail: str, url: str | None = None) -> N
     """One line per project: linked title, then the role in muted text."""
     pdf.set_x(pdf.l_margin)
     if url:
-        linked_cell(pdf, title, url, bold=True, size=9, h=4.4)
+        linked_cell(pdf, title, url, bold=True, size=9, h=4.1)
     else:
         pdf.set_font("Helvetica", "B", 9)
         pdf.set_text_color(*INK)
         pdf.cell(pdf.get_string_width(clean(title)) + 0.8, 4.8, clean(title))
     pdf.set_font("Helvetica", "", 9)
     pdf.set_text_color(*MUTED)
-    pdf.cell(0, 4.4, clean(f"  -  {detail}"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 4.1, clean(f"  -  {detail}"), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*INK)
 
 
 def build() -> None:
     pdf = CV(format="A4", unit="mm")
-    pdf.set_auto_page_break(auto=True, margin=10)
-    pdf.set_margins(16, 12, 16)
+    pdf.set_auto_page_break(auto=True, margin=8)
+    pdf.set_margins(16, 10, 16)
     pdf.add_page()
 
     pdf.set_font("Helvetica", "B", 20)
@@ -185,7 +185,8 @@ def build() -> None:
         "more than 50 websites for travel companies, schools and agencies in Nepal, Hong Kong, "
         "the US and Australia. Most are custom WordPress themes (ACF, custom post types, vanilla "
         "JavaScript and SCSS); some are React. On many of them I've also been the project lead, "
-        "from scoping and client communication through launch.",
+        "from scoping and client communication through launch. These days I "
+        "also work on web apps and products, on the backend with PHP and Laravel, and with AI tools like Cursor and Claude.",
     )
 
     section(pdf, "Experience")
@@ -204,7 +205,7 @@ def build() -> None:
         "Moved the Idealaya and Last Door agency sites from Gatsby to React",
         "Frontend for a confidential enterprise platform that loads, transforms and syncs asset data",
         "White-label and contract builds for clients in the US and Australia",
-        "SEO work since 2026: site structure, metadata and performance",
+        "On-page and off-page SEO for six of the sites listed below",
     ]:
         bullet(pdf, item)
     pdf.ln(1)
@@ -229,15 +230,16 @@ def build() -> None:
 
     section(pdf, "Selected Projects")
     projects = [
-        ("Sherpa Tashi (2026)", "Design and development, from a blank page", "https://sherpatashi.com/"),
-        ("Discovery World Trekking (since 2024)", "Project lead", "https://www.discoveryworldtrekking.com/"),
+        ("Sherpa Tashi (2026)", "Design, development and SEO", "https://sherpatashi.com/"),
+        ("Discovery World Trekking (since 2024)", "Project lead and SEO", "https://www.discoveryworldtrekking.com/"),
         ("Capstone Debate (since 2024)", "Project lead and frontend", "https://capstonedebate.com/"),
         ("Wild Yak Journeys (since 2024)", "Project lead and frontend", "https://wildyakjourneys.com/"),
+        ("Wild Yak Expeditions (2026)", "Frontend developer, trip pages in three languages", "https://wildyakexpeditions.com/"),
         ("Film in Nepal (since 2024)", "Development lead", "https://filminnepal.com/"),
-        ("Nepal River Runner (2025)", "Project lead and frontend", "https://nepalriverrunner.com/"),
-        ("Nature Excursion (2025)", "Project lead", "https://natureexcursion.com/"),
-        ("Nepal Alternative Treks (2023)", "Frontend lead and project lead", "https://nepalalternativetreks.com/"),
-        ("Himalaya Trip (2023)", "Project lead and frontend lead", "https://himalayatrip.com/"),
+        ("Nepal River Runner (2025)", "Project lead, frontend and SEO", "https://nepalriverrunner.com/"),
+        ("Nature Excursion (2025)", "Project lead and SEO", "https://natureexcursion.com/"),
+        ("Nepal Alternative Treks (2023)", "Frontend lead, project lead and SEO", "https://nepalalternativetreks.com/"),
+        ("Himalaya Trip (2023)", "Project lead, frontend lead and SEO", "https://himalayatrip.com/"),
         ("Idealaya (since 2024)", "Gatsby to React migration", "https://idealaya.com/"),
         ("Last Door Solutions (since 2024)", "Gatsby to React migration", "https://lastdoorsolutions.com/"),
         ("Travel Max Guide (2022)", "Frontend developer", "https://travelmaxguide.com/"),
@@ -248,19 +250,21 @@ def build() -> None:
     section(pdf, "Skills")
     skills = [
         ("Frontend", "HTML, CSS and SCSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, styled-components"),
-        ("WordPress", "Custom themes, ACF Pro, custom post types, Gutenberg blocks, Gravity Forms, PHP"),
-        ("Practice", "Figma to code, responsive layout, accessibility (WCAG), performance, SEO"),
+        ("WordPress", "Custom themes, ACF Pro, custom post types, Gutenberg blocks, Gravity Forms"),
+        ("Practice", "Figma to code, responsive layout, accessibility (WCAG), performance, email templates, SEO"),
+        ("Backend", "PHP, Laravel"),
+        ("AI", "Cursor, Claude, prompting, AI-assisted development"),
         ("Delivery and tools", "Project management, client communication, Git, Basecamp, Slack, Microsoft Azure"),
     ]
     for label, values in skills:
         pdf.set_x(pdf.l_margin)
         pdf.set_font("Helvetica", "B", 9)
         pdf.set_text_color(*INK)
-        pdf.cell(34, 4.5, clean(label + ":"))
+        pdf.cell(34, 4.2, clean(label + ":"))
         pdf.set_font("Helvetica", "", 9)
         pdf.set_text_color(*MUTED)
         usable = pdf.w - pdf.l_margin - pdf.r_margin - 34
-        pdf.multi_cell(usable, 4.5, clean(values), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        pdf.multi_cell(usable, 4.2, clean(values), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.set_text_color(*INK)
 
     section(pdf, "Education")

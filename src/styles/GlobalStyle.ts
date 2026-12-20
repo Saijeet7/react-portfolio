@@ -56,16 +56,16 @@ export const GlobalStyle = createGlobalStyle`
     background: ${({ theme }) => theme.body};
     color: ${({ theme }) => theme.fontColor};
     min-height: 100vh;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -101,6 +101,19 @@ export const GlobalStyle = createGlobalStyle`
     border-radius: 4px;
   }
 
+  /* Moving between pages: a short fade. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.18s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+  }
+
   .screen-reader-text {
     border: 0;
     clip: rect(0 0 0 0);
@@ -130,7 +143,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background: ${({ theme }) => theme.accent};
-    color: #fff;
+    background: ${({ theme }) => theme.fontColor};
+    color: ${({ theme }) => theme.body};
   }
 `;

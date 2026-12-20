@@ -1,11 +1,7 @@
 import { DocumentHead } from "@/components/seo/DocumentHead";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { ConfidentialWorkNote } from "@/components/projects/ConfidentialWorkNote";
-import {
-  PageHeader,
-  Section,
-  SectionHeading,
-} from "@/components/ui/Primitives";
+import { PageHeader, Section, SectionHeading } from "@/components/ui/Primitives";
 import { archiveProjects, featuredProjects } from "@/content";
 import { breadcrumbJsonLd, projectListJsonLd } from "@/utils/seo";
 
@@ -24,15 +20,14 @@ export const ProjectsPage = () => (
       ]}
     />
     <PageHeader
-      kicker="Work"
       title="Client projects"
       lead="Websites I've built or led at Last Door since 2022, mostly for travel companies in Nepal, plus schools and agencies."
     />
 
     <h2 className="screen-reader-text">Client websites</h2>
-    <ProjectList projects={featuredProjects} first />
+    <ProjectList projects={featuredProjects} first lead />
 
-    <Section aria-labelledby="more-heading" style={{ marginTop: 80 }}>
+    <Section aria-labelledby="more-heading" style={{ marginTop: 48 }}>
       <SectionHeading id="more-heading" title="Not listed here" />
       <ConfidentialWorkNote />
     </Section>

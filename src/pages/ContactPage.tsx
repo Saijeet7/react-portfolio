@@ -1,12 +1,12 @@
 import styled from "styled-components";
 import { DocumentHead } from "@/components/seo/DocumentHead";
+import { ArrowIcon } from "@/components/ui/Icons";
 import { PageHeader } from "@/components/ui/Primitives";
 import { profile } from "@/content";
 import { socialLinks } from "@/constants";
 import { breadcrumbJsonLd } from "@/utils/seo";
 
 const List = styled.ul`
-  max-width: 660px;
   border-top: 1px solid ${({ theme }) => theme.cardBorder};
 
   li {
@@ -16,38 +16,41 @@ const List = styled.ul`
   a,
   div {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr) auto;
-    gap: 16px;
-    align-items: baseline;
-    padding: 18px 0;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr) auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 0;
     text-decoration: none;
     color: inherit;
   }
 
   span.label {
     color: ${({ theme }) => theme.muted};
-    font-size: 0.925rem;
   }
 
   span.value {
-    font-size: 1.05rem;
+    font-size: clamp(1.25rem, 2.6vw, 2rem);
     font-weight: 500;
+    letter-spacing: -0.03em;
     overflow-wrap: anywhere;
   }
 
-  span.arrow {
-    color: ${({ theme }) => theme.muted};
+  svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
   }
 
-  a:hover span.value,
-  a:hover span.arrow {
-    color: ${({ theme }) => theme.accent};
+  a:hover svg {
+    transform: translateX(6px);
   }
 
   @media (max-width: 520px) {
     a,
     div {
       grid-template-columns: 1fr auto;
+      gap: 6px 16px;
+      padding: 22px 0;
     }
 
     span.label {
@@ -68,7 +71,6 @@ export const ContactPage = () => (
       ])}
     />
     <PageHeader
-      kicker="Contact"
       title="Get in touch"
       lead="Email is the best way to reach me. A few lines about the project and your timeline is plenty to start with."
     />
@@ -78,7 +80,7 @@ export const ContactPage = () => (
         <a href={`mailto:${profile.email}`}>
           <span className="label">Email</span>
           <span className="value">{profile.email}</span>
-          <span className="arrow">→</span>
+          <ArrowIcon />
         </a>
       </li>
       {socialLinks.map((link) => (
@@ -86,7 +88,7 @@ export const ContactPage = () => (
           <a href={link.href} target="_blank" rel="noopener noreferrer me">
             <span className="label">{link.label}</span>
             <span className="value">{link.handle}</span>
-            <span className="arrow">↗</span>
+            <ArrowIcon out />
           </a>
         </li>
       ))}

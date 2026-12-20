@@ -6,10 +6,9 @@ import { Link } from "react-router-dom";
 
 export const Section = styled.section`
   padding: 72px 0;
-  border-top: 1px solid ${({ theme }) => theme.cardBorder};
 
   @media (max-width: 720px) {
-    padding: 52px 0;
+    padding: 44px 0;
   }
 `;
 
@@ -18,13 +17,12 @@ const SectionHead = styled.div`
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 `;
 
 const SectionTitle = styled.h2`
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.03em;
 `;
 
 interface SectionHeadingProps {
@@ -43,11 +41,10 @@ export const SectionHeading = ({ id, title, action }: SectionHeadingProps) => (
 /* ---------- Page header ---------- */
 
 const HeaderWrap = styled.header`
-  padding: 72px 0 56px;
-  max-width: 720px;
+  padding: 112px 0 72px;
 
   @media (max-width: 720px) {
-    padding: 48px 0 40px;
+    padding: 64px 0 44px;
   }
 `;
 
@@ -58,14 +55,16 @@ const Kicker = styled.p`
 `;
 
 const PageTitle = styled.h1`
-  font-size: clamp(2rem, 4.4vw, 3rem);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 `;
 
 const Lead = styled.p`
-  margin-top: 20px;
-  font-size: 1.125rem;
+  margin-top: 28px;
+  max-width: 620px;
+  font-size: 1.1875rem;
   line-height: 1.65;
   color: ${({ theme }) => theme.fontColorLight};
 `;
@@ -92,15 +91,17 @@ const buttonBase = css`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease,
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
     color 0.15s ease;
 `;
 
@@ -145,13 +146,15 @@ export const SecondaryAnchor = styled.a`
 
 const textLink = css`
   color: ${({ theme }) => theme.fontColor};
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 1rem;
   text-decoration: underline;
-  text-decoration-color: ${({ theme }) => theme.cardBorder};
+  text-decoration-color: ${({ theme }) => theme.muted};
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  transition:
+    text-decoration-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     color: ${({ theme }) => theme.accent};
@@ -177,10 +180,10 @@ export const ButtonRow = styled.div`
 /* ---------- Text ---------- */
 
 export const Prose = styled.div`
-  max-width: 660px;
+  max-width: 720px;
   display: grid;
-  gap: 20px;
-  font-size: 1.0625rem;
+  gap: 24px;
+  font-size: 1.125rem;
   line-height: 1.75;
   color: ${({ theme }) => theme.fontColorLight};
 

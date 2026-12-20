@@ -1,8 +1,4 @@
-import {
-  createContext,
-  useContext,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import type { ThemeMode } from "@/types";
 

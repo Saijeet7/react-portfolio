@@ -3,123 +3,93 @@ import profileImage from "@/assets/images/portfolio.webp";
 import { profile } from "@/content";
 import { RESUME_PDF_PATH } from "@/constants";
 import { srcSet } from "@/utils/images";
-import {
-  ButtonRow,
-  MetaList,
-  PrimaryLink,
-  SecondaryAnchor,
-  TextAnchor,
-} from "@/components/ui/Primitives";
+import { ButtonRow, PrimaryLink, SecondaryAnchor } from "@/components/ui/Primitives";
 
 const Hero = styled.section`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 64px;
-  align-items: start;
-  padding: 88px 0 80px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px 64px;
+  padding: 40px 0 72px;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 48px 0 64px;
+    padding: 32px 0 44px;
   }
 `;
 
-const Name = styled.p`
-  font-size: 0.95rem;
-  color: ${({ theme }) => theme.muted};
-  margin-bottom: 20px;
+const Words = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 24px 0 8px;
+
+  @media (max-width: 900px) {
+    gap: 28px;
+    padding: 0;
+  }
 `;
 
 const Headline = styled.h1`
-  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
-  letter-spacing: -0.035em;
-  line-height: 1.04;
-  max-width: 14ch;
+  font-size: clamp(2.9rem, 7.2vw, 6.5rem);
+  letter-spacing: -0.05em;
+  word-spacing: 0.04em;
+  line-height: 0.96;
+`;
+
+const Portrait = styled.img`
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: cover;
+  object-position: 42% 50%;
+  border-radius: 24px;
+  background: ${({ theme }) => theme.surfaceElevated};
+
+  @media (max-width: 900px) {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-position: 50% 15%;
+    border-radius: 16px;
+  }
 `;
 
 const Intro = styled.p`
-  margin-top: 28px;
   max-width: 600px;
   font-size: 1.125rem;
-  line-height: 1.7;
+  line-height: 1.6;
   color: ${({ theme }) => theme.fontColorLight};
 `;
 
 const Actions = styled(ButtonRow)`
-  margin-top: 36px;
-  gap: 12px 20px;
-`;
-
-const Facts = styled(MetaList)`
-  margin-top: 56px;
-  max-width: 600px;
-
-  > div {
-    grid-template-columns: 110px 1fr;
-  }
-`;
-
-const Portrait = styled.figure`
-  margin: 0;
-
-  img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 60% 25%;
-    border-radius: 6px;
-    background: ${({ theme }) => theme.surfaceElevated};
-  }
-
-  @media (max-width: 900px) {
-    order: -1;
-    max-width: 200px;
-
-    img {
-      aspect-ratio: 1;
-    }
-  }
+  margin-top: 32px;
+  gap: 12px;
 `;
 
 export const HomeHero = () => (
   <Hero>
-    <div>
-      <Name>
-        {profile.fullName} · {profile.location}
-      </Name>
+    <Words>
       <Headline>{profile.heroHeadline}</Headline>
-      <Intro>{profile.heroIntro}</Intro>
-      <Actions>
-        <PrimaryLink to="/project">See my work</PrimaryLink>
-        <SecondaryAnchor
-          href={RESUME_PDF_PATH}
-          download="Saijeet-Upadhyay-Resume.pdf"
-        >
-          Download CV (PDF)
-        </SecondaryAnchor>
-        <TextAnchor href={`mailto:${profile.email}`}>{profile.email}</TextAnchor>
-      </Actions>
-      <Facts>
-        {profile.facts.map((fact) => (
-          <div key={fact.label}>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </Facts>
-    </div>
-
-    <Portrait>
-      <img
-        src={profileImage}
-        srcSet={srcSet("wide", "portfolio")}
-        sizes="(max-width: 900px) 200px, 400px"
-        alt={`Portrait of ${profile.fullName}`}
-        width={640}
-        height={800}
-        {...{ fetchpriority: "high" }}
-      />
-    </Portrait>
+      <div>
+        <Intro>{profile.heroIntro}</Intro>
+        <Actions>
+          <PrimaryLink to="/project" viewTransition>
+            See my work
+          </PrimaryLink>
+          <SecondaryAnchor href={RESUME_PDF_PATH} download="Saijeet-Upadhyay-Resume.pdf">
+            Download CV (PDF)
+          </SecondaryAnchor>
+        </Actions>
+      </div>
+    </Words>
+    <Portrait
+      src={profileImage}
+      srcSet={srcSet("wide", "portfolio")}
+      sizes="(max-width: 900px) calc(100vw - 40px), 620px"
+      alt={`Portrait of ${profile.fullName}`}
+      width={800}
+      height={1000}
+    />
   </Hero>
 );

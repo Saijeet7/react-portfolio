@@ -25,18 +25,14 @@ export const GymPage = () => (
     />
     <Prose>
       <p>
-        Message me on Instagram or by email with your goals and where you're
-        starting from.
+        Message me on Instagram or by email with your goals and where you're starting
+        from.
       </p>
       <p>This page is for training enquiries only. For web work, see the contact page.</p>
     </Prose>
     <ButtonRow style={{ marginTop: 32 }}>
       {instagram ? (
-        <PrimaryAnchor
-          href={instagram.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <PrimaryAnchor href={instagram.href} target="_blank" rel="noopener noreferrer">
           Message on Instagram
         </PrimaryAnchor>
       ) : null}

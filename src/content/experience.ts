@@ -27,10 +27,12 @@ export const experience: ExperienceItem[] = [
       "Designed and built sherpatashi.com from scratch",
       "Project lead on Discovery World Trekking, Nepal Alternative Treks, Himalaya Trip, Capstone Debate, Wild Yak Journeys, Nepal River Runner and Nature Excursion",
       "Development lead on filminnepal.com",
+      "Trip pages for wildyakexpeditions.com in English, French and German",
       "Moved the Idealaya and Last Door agency sites from Gatsby to React",
       "Frontend for a confidential enterprise platform that loads, transforms and syncs asset data",
       "White-label and contract builds for clients in the US and Australia",
-      "SEO work since 2026: site structure, metadata and performance",
+      "On-page and off-page SEO for Sherpa Tashi, Discovery World Trekking, Nepal Alternative Treks, Himalaya Trip, Nepal River Runner and Nature Excursion",
+      "Web apps and products as well as websites, with backend work in PHP and Laravel",
     ],
   },
   {
@@ -41,9 +43,7 @@ export const experience: ExperienceItem[] = [
     location: "Kathmandu · Remote",
     description:
       "Built page modules and full sites in HTML, SCSS and JavaScript on custom WordPress themes, with ACF, custom post types and Gravity Forms on the backend. Worked on accessibility (WCAG and ADA) and site performance.",
-    highlights: [
-      "Built almost all of the frontend for travelmaxguide.com",
-    ],
+    highlights: ["Built almost all of the frontend for travelmaxguide.com"],
   },
   {
     company: "Last Door",
@@ -78,7 +78,6 @@ export const skills: SkillGroup[] = [
       "Custom post types",
       "Gutenberg blocks",
       "Gravity Forms",
-      "PHP",
     ],
   },
   {
@@ -88,8 +87,17 @@ export const skills: SkillGroup[] = [
       "Responsive layout",
       "Accessibility (WCAG)",
       "Performance",
-      "SEO",
+      "Email templates",
+      "On-page and off-page SEO",
     ],
+  },
+  {
+    label: "Backend",
+    items: ["PHP", "Laravel"],
+  },
+  {
+    label: "AI",
+    items: ["Cursor", "Claude", "Prompting", "AI-assisted development"],
   },
   {
     label: "Delivery and tools",

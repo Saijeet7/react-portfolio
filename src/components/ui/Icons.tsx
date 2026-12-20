@@ -40,3 +40,24 @@ export const CloseIcon = () => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Icon>
 );
+
+/** The site icon, in the text colour so it suits both themes. */
+export const LogoMark = () => (
+  <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="15" fill="currentColor" />
+    <path
+      d="M42.5 23.2C40.7 19.4 36.9 17.3 32.2 17.3C26.2 17.3 21.7 20.3 21.7 25C21.7 35.5 43 29.4 43 39.2C43 44 38.3 46.9 32.1 46.9C26.9 46.9 22.8 44.6 21 40.6"
+      fill="none"
+      stroke="var(--body)"
+      strokeWidth="5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+/** Points to another page; `out` points off the site. */
+export const ArrowIcon = ({ out = false }: { out?: boolean }) => (
+  <Icon>
+    <path d={out ? "M7 17L17 7M8 7h9v9" : "M5 12h14M13 6l6 6-6 6"} />
+  </Icon>
+);

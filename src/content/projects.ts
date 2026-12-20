@@ -13,6 +13,7 @@ import nepalAlternativeImg from "@/assets/images/nepal-alternative-treks.webp";
 import himalayaTripImg from "@/assets/images/himalaya-trip.webp";
 import capstoneDebateImg from "@/assets/images/capstone-debate.webp";
 import wildYakImg from "@/assets/images/wild-yak-journeys.webp";
+import wildYakExpeditionsImg from "@/assets/images/wild-yak-expeditions.webp";
 import travelMaxImg from "@/assets/images/travel-max-guide.webp";
 import nepalRiverImg from "@/assets/images/nepal-river-runner.webp";
 import natureExcursionImg from "@/assets/images/nature-excursion.webp";
@@ -33,14 +34,15 @@ export const projects: ProjectItem[] = [
     summary:
       "Personal website for a 10-time Everest summiter. I designed and built it from a blank page.",
     overview:
-      "Tashi Sherpa needed one place that tells his story: his climbs, his record on Everest and the businesses he runs. I designed the site, built the frontend and handled the launch myself. It's led by his own mountain photos, with a climbing timeline, his achievements, 25 expeditions and treks to join, and a section for his other ventures.",
-    role: "Design and development",
-    stack: ["UI design", "Frontend development", "Responsive layout"],
+      "Tashi Sherpa needed one place that tells his story: his climbs, his record on Everest and the businesses he runs. I designed the site, built the frontend and handled the launch myself. It's led by his own mountain photos, with a climbing timeline, his achievements, 25 expeditions and treks to join, and a section for his other ventures. I also did the site's SEO, both on page and off page.",
+    role: "Design, development and SEO",
+    stack: ["UI design", "Frontend development", "Responsive layout", "SEO"],
     features: [
       "Designed the visual system and page layouts before writing any code",
       "Built the full frontend, including the photo hero, video popup and climbing timeline",
       "Achievements, trips and ventures that are easy to update in the WordPress editor",
       "Tested and tuned the layout across phone, tablet and desktop",
+      "On-page and off-page SEO",
     ],
     challenges:
       "A lifetime of climbing is a lot of material. The site had to stay readable and still feel personal.",
@@ -61,14 +63,15 @@ export const projects: ProjectItem[] = [
     summary:
       "Private trekking company in Nepal. I lead the project and the frontend work.",
     overview:
-      "Discovery World Trekking runs private treks on Nepal's main Himalayan routes for international travellers. I'm the project lead: I plan the work, handle client communication and build or review the frontend on key landing and trek pages.",
-    role: "Project lead",
-    stack: ["Frontend development", "Project management"],
+      "Discovery World Trekking runs private treks on Nepal's main Himalayan routes for international travellers. I'm the project lead: I plan the work, handle client communication and build or review the frontend on key landing and trek pages. I also did the site's SEO, both on page and off page.",
+    role: "Project lead and SEO",
+    stack: ["Frontend development", "Project management", "SEO"],
     features: [
       "Trek pages built around how people research a trip, from overview to enquiry",
       "Landing pages and trek page templates",
       "Reviews, awards and clear enquiry buttons placed where they help",
       "Mobile layouts for travellers planning on their phones",
+      "On-page and off-page SEO",
     ],
     challenges:
       "It's a large, busy site with real deadlines, lots of client feedback and a booking path that has to feel personal.",
@@ -86,17 +89,17 @@ export const projects: ProjectItem[] = [
     title: "Nepal Alternative Treks",
     sector: "Travel · Trekking",
     year: "2023",
-    summary:
-      "Trekking and expedition company. I led the frontend and ran the project.",
+    summary: "Trekking and expedition company. I led the frontend and ran the project.",
     overview:
-      "Nepal Alternative Treks needed a site that could carry a lot of route information without feeling heavy. I led the frontend on a custom WordPress theme and ran the project from scope to launch.",
-    role: "Frontend lead and project lead",
-    stack: WP_THEME,
+      "Nepal Alternative Treks needed a site that could carry a lot of route information without feeling heavy. I led the frontend on a custom WordPress theme and ran the project from scope to launch. I also did the site's SEO, both on page and off page.",
+    role: "Frontend lead, project lead and SEO",
+    stack: [...WP_THEME, "SEO"],
     features: [
       "Custom WordPress theme with ACF-driven trek pages",
       "Homepage and trek templates built in vanilla JavaScript and SCSS",
       "Responsive trek and enquiry flows",
       "Project planning and client communication through launch",
+      "On-page and off-page SEO",
     ],
     challenges:
       "Building the full frontend while also running the project, in a crowded trekking market.",
@@ -117,14 +120,15 @@ export const projects: ProjectItem[] = [
     summary:
       "Himalayan travel company. Project lead and frontend, plus inner-page design updates after launch.",
     overview:
-      "I led the Himalaya Trip build from start to finish: a custom WordPress theme, the frontend, launch, and then a round of inner-page design updates once the site was live.",
-    role: "Project lead and frontend lead",
-    stack: WP_THEME,
+      "I led the Himalaya Trip build from start to finish: a custom WordPress theme, the frontend, launch, and then a round of inner-page design updates once the site was live. I also did the site's SEO, both on page and off page.",
+    role: "Project lead, frontend lead and SEO",
+    stack: [...WP_THEME, "SEO"],
     features: [
       "Custom WordPress theme in vanilla JavaScript and SCSS",
       "Trek and booking pages that work well on mobile",
       "Post-launch redesign of inner pages",
       "Ran the project from build through launch support",
+      "On-page and off-page SEO",
     ],
     challenges:
       "Shipping the full site and then continuing to refine it while it was live.",
@@ -154,8 +158,7 @@ export const projects: ProjectItem[] = [
       "Inner-page design updates after launch",
       "Project planning and client communication",
     ],
-    challenges:
-      "A premium education brand with high standards for detail.",
+    challenges: "A premium education brand with high standards for detail.",
     solutions:
       "Close design-to-code matching and a short feedback loop with the client on every page.",
     live: "https://capstonedebate.com/",
@@ -170,8 +173,7 @@ export const projects: ProjectItem[] = [
     title: "Wild Yak Journeys",
     sector: "Travel · Luxury",
     year: "Since 2024",
-    summary:
-      "Tailor-made Himalayan travel. I led the project and built the frontend.",
+    summary: "Tailor-made Himalayan travel. I led the project and built the frontend.",
     overview:
       "Wild Yak Journeys sells private, high-end trips across the Himalaya. I led the project and built the frontend on a custom WordPress theme, then did inner-page design updates. SEO wasn't part of my scope here.",
     role: "Project lead and frontend",
@@ -191,6 +193,41 @@ export const projects: ProjectItem[] = [
     imageName: "wild-yak-journeys",
     featured: true,
     imageAlt: "Wild Yak Journeys website homepage",
+  },
+  {
+    id: "wild-yak-expeditions",
+    slug: "wild-yak-expeditions",
+    title: "Wild Yak Expeditions",
+    sector: "Mountaineering · Trekking",
+    year: "2026",
+    summary:
+      "Expedition and trekking company in Nepal and the Alps. I work on the trip pages, in three languages.",
+    overview:
+      "Wild Yak Expeditions runs 8,000 m expeditions, peak climbs and treks in Nepal, and climbing and hiking in the Alps. I work on the new trip pages: building and fixing WordPress blocks, moving content onto the new design and preparing the English, French and German versions.",
+    role: "Frontend developer",
+    stack: [
+      "WordPress (custom theme)",
+      "Gutenberg blocks",
+      "PHP",
+      "JavaScript",
+      "SCSS",
+      "WPML",
+    ],
+    features: [
+      "Custom blocks for the new expedition and trek pages",
+      "Trip pages in English, French and German",
+      "Departure dates, prices and reviews that stay readable on phones",
+      "Content moved from client documents to the test site, then live",
+    ],
+    challenges:
+      "Trip pages carry a lot: the route, dates, prices, what's included and reviews, in three languages with very different text lengths.",
+    solutions:
+      "One set of blocks shared by every trip and language, checked on phones where the longer French and German text is tightest.",
+    live: "https://wildyakexpeditions.com/",
+    image: wildYakExpeditionsImg,
+    imageName: "wild-yak-expeditions",
+    featured: true,
+    imageAlt: "Wild Yak Expeditions website homepage",
   },
   {
     id: "film-in-nepal",
@@ -226,20 +263,19 @@ export const projects: ProjectItem[] = [
     title: "Nepal River Runner",
     sector: "Travel · Rafting",
     year: "2025",
-    summary:
-      "Rafting and kayaking company. I led the project and built the frontend.",
+    summary: "Rafting and kayaking company. I led the project and built the frontend.",
     overview:
-      "Nepal River Runner runs rafting and kayaking trips across Nepal. I led the project and built the frontend on a custom WordPress theme, then followed up with inner-page design updates.",
-    role: "Project lead and frontend",
-    stack: WP_THEME,
+      "Nepal River Runner runs rafting and kayaking trips across Nepal. I led the project and built the frontend on a custom WordPress theme, then followed up with inner-page design updates. I also did the site's SEO, both on page and off page.",
+    role: "Project lead, frontend and SEO",
+    stack: [...WP_THEME, "SEO"],
     features: [
       "Custom WordPress theme for expeditions and day trips",
       "Trip discovery and enquiry flows that work on mobile",
       "Inner-page design updates after launch",
       "Project planning and client communication",
+      "On-page and off-page SEO",
     ],
-    challenges:
-      "Lots of trip types, each with its own details, on one site.",
+    challenges: "Lots of trip types, each with its own details, on one site.",
     solutions:
       "Flexible trip templates in ACF so each trip type shows the right information.",
     live: "https://nepalriverrunner.com/",
@@ -256,19 +292,19 @@ export const projects: ProjectItem[] = [
     year: "2025",
     summary: "Licensed trekking agency in Nepal. I managed the project.",
     overview:
-      "Nature Excursion is a licensed trekking agency. I managed the project: planning, client communication and making sure trek and tour pages shipped on time. Unlike most of my builds, this one didn't use a custom theme from our team.",
-    role: "Project lead",
-    stack: ["Project management", "Client communication"],
+      "Nature Excursion is a licensed trekking agency. I managed the project: planning, client communication and making sure trek and tour pages shipped on time. Unlike most of my builds, this one didn't use a custom theme from our team. I also did the site's SEO, both on page and off page.",
+    role: "Project lead and SEO",
+    stack: ["Project management", "Client communication", "SEO"],
     features: [
       "Planned and tracked delivery milestones",
       "Main contact for the client throughout the build",
       "Reviewed trek and tour pages before release",
       "Ongoing improvements after launch",
+      "On-page and off-page SEO",
     ],
     challenges:
       "Keeping a live site with many trek and tour pages moving forward on schedule.",
-    solutions:
-      "Small, regular releases and a single shared task list with the client.",
+    solutions: "Small, regular releases and a single shared task list with the client.",
     live: "https://natureexcursion.com/",
     image: natureExcursionImg,
     imageName: "nature-excursion",
@@ -309,8 +345,7 @@ export const projects: ProjectItem[] = [
     title: "Last Door Solutions",
     sector: "Agency",
     year: "Since 2024",
-    summary:
-      "The agency I work at. I moved the site from Gatsby to React.",
+    summary: "The agency I work at. I moved the site from Gatsby to React.",
     overview:
       "Last Door builds websites for clients in Nepal, the US and Australia. I migrated our own site from Gatsby to a current React setup, keeping the case studies and partnership pages intact.",
     role: "Frontend developer",
@@ -337,8 +372,7 @@ export const projects: ProjectItem[] = [
     title: "Travel Max Guide",
     sector: "Travel",
     year: "2022",
-    summary:
-      "Adventure travel company. I built almost all of the frontend.",
+    summary: "Adventure travel company. I built almost all of the frontend.",
     overview:
       "One of my first full builds at Last Door. I wrote most of the frontend (90%+ of the HTML, CSS and JavaScript) for Travel Max Guide's custom WordPress theme, covering trek and destination pages.",
     role: "Frontend developer",
@@ -349,10 +383,8 @@ export const projects: ProjectItem[] = [
       "Responsive trek and destination pages",
       "Theme structure that lets content grow cleanly",
     ],
-    challenges:
-      "Many trek and destination pages that all needed to feel consistent.",
-    solutions:
-      "A small set of reusable page patterns that every template is built from.",
+    challenges: "Many trek and destination pages that all needed to feel consistent.",
+    solutions: "A small set of reusable page patterns that every template is built from.",
     live: "https://travelmaxguide.com/",
     image: travelMaxImg,
     imageName: "travel-max-guide",
@@ -571,6 +603,12 @@ export const getProjectBySlug = (slug: string): ProjectItem | undefined =>
 export const featuredProjects = projects.filter((project) => project.featured);
 export const archiveProjects = projects.filter((project) => !project.featured);
 
+/** The project after this one among its own kind, client work or side projects; the last leads back to the first. */
+export const getNextProject = (project: ProjectItem): ProjectItem => {
+  const group = project.featured ? featuredProjects : archiveProjects;
+  return group[(group.indexOf(project) + 1) % group.length] ?? project;
+};
+
 /** Shown on the home page, in this order. */
 export const homeProjectSlugs = [
   "sherpa-tashi",
@@ -584,3 +622,8 @@ export const homeProjectSlugs = [
 export const homeProjects = homeProjectSlugs
   .map((slug) => getProjectBySlug(slug))
   .filter((project): project is ProjectItem => Boolean(project));
+
+/** Client work that isn't among the home page's selected projects. */
+export const otherClientProjects = featuredProjects.filter(
+  (project) => !homeProjects.includes(project),
+);
