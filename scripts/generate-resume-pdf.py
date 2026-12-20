@@ -4,7 +4,7 @@ from pathlib import Path
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
-OUT = Path(__file__).resolve().parents[1] / "public" / "resume" / "Saijeet-Upadhyay-Resume.pdf"
+OUT = Path(__file__).resolve().parents[1] / "public" / "files" / "Saijeet-Upadhyay-Resume.pdf"
 
 ACCENT = (194, 65, 12)
 INK = (22, 26, 32)

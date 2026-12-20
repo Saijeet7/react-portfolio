@@ -20,12 +20,23 @@ const Grid = styled.div<{ $columns: number }>`
 interface ProjectListProps {
   projects: ProjectItem[];
   columns?: 2 | 3;
+  /** The list opens the page, so its first pictures load straight away. */
+  first?: boolean;
 }
 
-export const ProjectList = ({ projects, columns = 2 }: ProjectListProps) => (
+export const ProjectList = ({
+  projects,
+  columns = 2,
+  first = false,
+}: ProjectListProps) => (
   <Grid $columns={columns}>
-    {projects.map((project) => (
-      <ProjectCard key={project.id} project={project} />
+    {projects.map((project, index) => (
+      <ProjectCard
+        key={project.id}
+        project={project}
+        priority={first && index < 2}
+        width={columns === 3 ? 322 : 500}
+      />
     ))}
   </Grid>
 );

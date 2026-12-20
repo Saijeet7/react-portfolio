@@ -1,6 +1,25 @@
 import { createGlobalStyle } from "styled-components";
+import { darkVariables, lightVariables } from "@/styles/tokens";
 
 export const GlobalStyle = createGlobalStyle`
+  :root {
+    ${lightVariables}
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      ${darkVariables}
+    }
+  }
+
+  :root[data-theme="light"] {
+    ${lightVariables}
+  }
+
+  :root[data-theme="dark"] {
+    ${darkVariables}
+  }
+
   *,
   *::before,
   *::after {
@@ -28,7 +47,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   body {
-    font-family: "Manrope Variable", "Manrope", system-ui, -apple-system,
+    font-family: "Manrope Variable", "Manrope Fallback", system-ui, -apple-system,
       "Segoe UI", sans-serif;
     font-size: 16px;
     line-height: 1.6;

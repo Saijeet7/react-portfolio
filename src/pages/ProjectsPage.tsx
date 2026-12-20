@@ -29,7 +29,8 @@ export const ProjectsPage = () => (
       lead="Websites I've built or led at Last Door since 2022, mostly for travel companies in Nepal, plus schools and agencies."
     />
 
-    <ProjectList projects={featuredProjects} />
+    <h2 className="screen-reader-text">Client websites</h2>
+    <ProjectList projects={featuredProjects} first />
 
     <Section aria-labelledby="more-heading" style={{ marginTop: 80 }}>
       <SectionHeading id="more-heading" title="Not listed here" />

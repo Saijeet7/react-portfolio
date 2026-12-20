@@ -2,6 +2,7 @@ import styled from "styled-components";
 import profileImage from "@/assets/images/portfolio.webp";
 import { profile } from "@/content";
 import { RESUME_PDF_PATH } from "@/constants";
+import { srcSet } from "@/utils/images";
 import {
   ButtonRow,
   MetaList,
@@ -112,6 +113,8 @@ export const HomeHero = () => (
     <Portrait>
       <img
         src={profileImage}
+        srcSet={srcSet("wide", "portfolio")}
+        sizes="(max-width: 900px) 200px, 400px"
         alt={`Portrait of ${profile.fullName}`}
         width={640}
         height={800}

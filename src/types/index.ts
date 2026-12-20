@@ -75,6 +75,8 @@ export interface ProjectItem {
   github?: string;
   live?: string;
   image: string;
+  /** File name in src/assets/images, to find its smaller copies. */
+  imageName: string;
   featured: boolean;
   imageAlt: string;
 }

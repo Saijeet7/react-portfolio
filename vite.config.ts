@@ -9,20 +9,7 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion"],
-          icons: [
-            "@fortawesome/fontawesome-svg-core",
-            "@fortawesome/react-fontawesome",
-            "@fortawesome/free-solid-svg-icons",
-            "@fortawesome/free-brands-svg-icons",
-          ],
-        },
-      },
-    },
-  },
+  // Bundled into the build-time renderer, so both sides use the same copy.
+  ssr: { noExternal: ["react-helmet-async", "styled-components"] },
+  build: { assetsInlineLimit: 0 },
 });

@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import styled from "styled-components";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faMoon, faSun, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "@/components/ui/Icons";
 import { navItems } from "@/constants";
 import { profile } from "@/content";
 
@@ -158,7 +157,7 @@ export const SiteHeader = ({ isDark, onToggleTheme }: SiteHeaderProps) => {
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
               title={isDark ? "Light theme" : "Dark theme"}
             >
-              <FontAwesomeIcon icon={isDark ? faSun : faMoon} />
+              {isDark ? <SunIcon /> : <MoonIcon />}
             </IconButton>
             <MenuButton
               type="button"
@@ -167,7 +166,7 @@ export const SiteHeader = ({ isDark, onToggleTheme }: SiteHeaderProps) => {
               aria-controls="mobile-nav"
               onClick={() => setOpen((value) => !value)}
             >
-              <FontAwesomeIcon icon={open ? faXmark : faBars} />
+              {open ? <CloseIcon /> : <MenuIcon />}
             </MenuButton>
           </Buttons>
         </Right>

@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import type { ProjectItem } from "@/types";
+import { srcSet } from "@/utils/images";
 import {
   ButtonRow,
   MetaList,
@@ -130,6 +131,8 @@ export const ProjectDetailView = ({ project }: ProjectDetailViewProps) => (
 
     <Hero
       src={project.image}
+      srcSet={srcSet("wide", project.imageName)}
+      sizes="(max-width: 1080px) calc(100vw - 40px), 1032px"
       alt={project.imageAlt}
       width={1280}
       height={720}

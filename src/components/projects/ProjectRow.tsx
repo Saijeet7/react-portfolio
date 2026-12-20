@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import type { ProjectItem } from "@/types";
+import { srcSet } from "@/utils/images";
 
 const Row = styled(Link)`
   display: grid;
@@ -88,6 +89,8 @@ export const ProjectRow = ({ project }: ProjectRowProps) => (
   <Row to={`/project/${project.slug}`}>
     <img
       src={project.image}
+      srcSet={srcSet("thumbs", project.imageName)}
+      sizes="(max-width: 720px) 112px, 200px"
       alt=""
       loading="lazy"
       width={400}

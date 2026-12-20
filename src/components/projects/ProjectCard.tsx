@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import type { ProjectItem } from "@/types";
+import { srcSet } from "@/utils/images";
 
 const Card = styled(Link)`
   display: grid;
@@ -44,14 +45,25 @@ const Summary = styled.p`
 
 interface ProjectCardProps {
   project: ProjectItem;
+  /** Near the top of the page: load the picture straight away. */
+  priority?: boolean;
+  /** Width of the picture on a wide screen. */
+  width?: number;
 }
 
-export const ProjectCard = ({ project }: ProjectCardProps) => (
+export const ProjectCard = ({
+  project,
+  priority = false,
+  width = 500,
+}: ProjectCardProps) => (
   <Card to={`/project/${project.slug}`}>
     <img
       src={project.image}
+      srcSet={srcSet("thumbs", project.imageName)}
+      sizes={`(max-width: 600px) calc(100vw - 40px), (max-width: 900px) calc(50vw - 36px), ${width}px`}
       alt=""
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      {...(priority ? { fetchpriority: "high" } : {})}
       width={640}
       height={400}
     />

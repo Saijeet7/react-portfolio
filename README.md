@@ -8,7 +8,7 @@ Modern React + TypeScript portfolio for [saijeet.com](https://saijeet.com/).
 - Vite 6
 - React Router 7
 - styled-components
-- Framer Motion
+- Every page is built to static HTML (`scripts/prerender.mjs`)
 - react-helmet-async
 
 ## Scripts
@@ -38,13 +38,13 @@ Social links, SEO defaults, and Formspree endpoint: `src/constants/index.ts`.
 
 Place your PDF at:
 
-`public/resume/Saijeet-Upadhyay-Resume.pdf`
+`public/files/Saijeet-Upadhyay-Resume.pdf`
 
 Then wire a download button in `src/pages/ResumePage.tsx` using `RESUME_PDF_PATH` from constants.
 
 ### Project screenshots
 
-Add/replace WebP images in `src/assets/images/` and reference them from `src/content/projects.ts`.
+Add/replace WebP images in `src/assets/images/`, run `npm run images` for the smaller copies, and set `image` and `imageName` in `src/content/projects.ts`.
 
 ## Routes
 
@@ -59,7 +59,7 @@ Add/replace WebP images in `src/assets/images/` and reference them from `src/con
 
 - Per-route titles/meta via `DocumentHead`
 - `public/robots.txt`
-- `public/sitemap.xml`
+- `sitemap.xml`, written by the build
 - JSON-LD Person + WebSite on home; BreadcrumbList on project detail
 - OG image: `public/og-image.jpg`
 

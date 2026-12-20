@@ -4,7 +4,7 @@ import type { AppTheme } from "@/types";
  * Neutral surfaces, one flat accent. No glows, gradients or glass.
  * Accent is used for links and small markers only.
  */
-export const darkTheme: AppTheme = {
+const darkTheme: AppTheme = {
   mode: "dark",
   body: "#111111",
   bodyGradient: "none",
@@ -26,7 +26,7 @@ export const darkTheme: AppTheme = {
   mesh: "transparent",
 };
 
-export const lightTheme: AppTheme = {
+const lightTheme: AppTheme = {
   mode: "light",
   body: "#fafaf8",
   bodyGradient: "none",
@@ -47,3 +47,17 @@ export const lightTheme: AppTheme = {
   navBg: "#fafaf8",
   mesh: "transparent",
 };
+
+const tokenNames = Object.keys(lightTheme) as (keyof AppTheme)[];
+
+/** The tokens as CSS variables, for example `--body: #111111;`. */
+const cssVariables = (tokens: AppTheme) =>
+  tokenNames.map((name) => `--${name}: ${tokens[name]};`).join(" ");
+
+export const lightVariables = `color-scheme: light; ${cssVariables(lightTheme)}`;
+export const darkVariables = `color-scheme: dark; ${cssVariables(darkTheme)}`;
+
+/** What components use: each token points at its variable, so the HTML is the same in both themes. */
+export const theme = Object.fromEntries(
+  tokenNames.map((name) => [name, `var(--${name})`]),
+) as unknown as AppTheme;

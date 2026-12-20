@@ -7,7 +7,7 @@ export const seoDefaults: SeoDefaults = {
   siteUrl: SITE_URL,
   defaultTitle: "Saijeet Upadhyay · Senior Frontend Developer in Kathmandu",
   defaultDescription:
-    "Saijeet Upadhyay is a senior frontend developer and project lead in Kathmandu, Nepal. 50+ websites for travel, education and agency clients, built with WordPress and React.",
+    "Saijeet Upadhyay is a senior frontend developer and project lead in Kathmandu. 50+ WordPress and React websites for travel, education and agency clients.",
   twitterHandle: "@saijeet1999",
   ogImage: `${SITE_URL}/og-image.jpg`,
   ogImageAlt: "Saijeet Upadhyay, senior frontend developer",
@@ -48,4 +48,4 @@ export const socialLinks: SocialLink[] = [
   },
 ];
 
-export const RESUME_PDF_PATH = "/resume/Saijeet-Upadhyay-Resume.pdf";
+export const RESUME_PDF_PATH = "/files/Saijeet-Upadhyay-Resume.pdf";
