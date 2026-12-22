@@ -32,15 +32,11 @@ All copy lives in typed modules under `src/content/`:
 | `src/content/experience.ts` | Education, experience, skills, certifications |
 | `src/content/projects.ts` | Featured + archive projects |
 
-Social links, SEO defaults, and Formspree endpoint: `src/constants/index.ts`.
+Navigation, social links and SEO defaults: `src/constants/index.ts`.
 
 ### Resume PDF
 
-Place your PDF at:
-
-`public/files/Saijeet-Upadhyay-Resume.pdf`
-
-Then wire a download button in `src/pages/ResumePage.tsx` using `RESUME_PDF_PATH` from constants.
+The download buttons serve `public/files/Saijeet-Upadhyay-Resume.pdf`. Its text is in `scripts/generate-resume-pdf.py`, separate from `src/content/`, so update both. Then run `npm run resume:pdf` (needs Python with `fpdf2`).
 
 ### Project screenshots
 
@@ -65,4 +61,4 @@ Add/replace WebP images in `src/assets/images/`, run `npm run images` for the sm
 
 ## Theme
 
-Dark/light themes preserve the charcoal + white + `#ff6f00` accent identity. Preference is stored in `localStorage`.
+Black and white, in light and dark; the project pictures bring the colour. The site follows the visitor's system setting until they pick a theme, which is saved in `localStorage`. Colours are in `src/styles/tokens.ts`.
