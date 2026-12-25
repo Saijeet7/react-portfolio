@@ -64,6 +64,52 @@ export const projects: ProjectItem[] = [
     featured: false,
     product: true,
     imageAlt: "Brawnberry's Today screen with the day's workout, food and weight",
+    phones: [
+      {
+        imageName: "phone-brawnberry-timer",
+        alt: "A treadmill run being timed, with 11:36 to go and a pause button",
+        caption: "Cardio timer",
+      },
+      {
+        imageName: "phone-brawnberry-food",
+        alt: "The food diary with calories left and protein, carbs and fat",
+        caption: "Food diary",
+      },
+      {
+        imageName: "phone-brawnberry-progress",
+        alt: "Charts of body weight and estimated strength over time",
+        caption: "Progress",
+      },
+    ],
+    details: [
+      {
+        title: "More of what it does",
+        items: [
+          "A library of nearly 900 exercises with pictures and steps",
+          "Form check for 18 exercises, from squats to planks, by camera or from a saved video",
+          "Powerlifting blocks of 8 or 12 weeks, with a plate calculator and meet attempts",
+          "Supplement tracking, food at home and a shopping list",
+          "Import from notes, Hevy or Strong, and export to a spreadsheet or backup file",
+        ],
+      },
+      {
+        title: "How it's built",
+        items: [
+          "A React and TypeScript app that reads and writes to a database on the device, so every screen opens offline",
+          "Firebase for sign-in and sync, with database rules that limit each person to their own data",
+          "MediaPipe body tracking in the browser, with my own rules for counting reps and spotting faults",
+          "One small server function for photo analysis, so the AI key never reaches the browser",
+        ],
+      },
+      {
+        title: "Privacy and testing",
+        items: [
+          "Form check video is never stored or sent",
+          "In body check photos, the face is covered on the device and the person sees the result before sending",
+          "Unit and browser tests cover workouts, food, offline use and accessibility, on laptop and phone sizes",
+        ],
+      },
+    ],
   },
   {
     id: "noteloft",
@@ -93,6 +139,45 @@ export const projects: ProjectItem[] = [
     featured: false,
     product: true,
     imageAlt: "Noteloft on a laptop, with folders, a note list and an open note",
+    phones: [
+      {
+        imageName: "phone-noteloft-list",
+        alt: "The note list on a phone, with pinned notes first",
+        caption: "Note list",
+      },
+      {
+        imageName: "phone-noteloft-note",
+        alt: "A note in dark mode with a checklist, a table and formatting buttons",
+        caption: "Editing in dark mode",
+      },
+    ],
+    details: [
+      {
+        title: "More of what it does",
+        items: [
+          "Folders inside folders, pinned notes and a 30-day Recently Deleted",
+          "Markdown shortcuts as you type, and a highlighter in six colours",
+          "Line numbers, automatic indenting and brackets in code blocks",
+          "Export of one note as Markdown, or everything as a backup to import again",
+        ],
+      },
+      {
+        title: "How it's built",
+        items: [
+          "Next.js and TypeScript, with Tiptap as the base of the editor",
+          "Every keystroke is saved on the device, and the screen only reads from there; sync runs beside it",
+          "Each note has a revision number, and the database refuses a change that isn't based on the latest one",
+        ],
+      },
+      {
+        title: "Security and testing",
+        items: [
+          "Database rules limit each person to their own notes and check every write",
+          "A strict content security policy, and pasted content is rebuilt from a list of allowed formats",
+          "Tests run two devices against each other to check that sync never loses text, and also cover the database rules",
+        ],
+      },
+    ],
   },
   {
     id: "sherpa-tashi",

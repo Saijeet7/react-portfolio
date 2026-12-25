@@ -14,7 +14,8 @@ for (const file of await readdir(source)) {
   const name = file.replace(/\.webp$/, "");
   const { width, height } = await sharp(`${source}/${file}`).metadata();
 
-  if (name !== "portfolio") {
+  // Phone screenshots are only shown whole.
+  if (name !== "portfolio" && !name.startsWith("phone-")) {
     // The largest 16:10 piece, from the top middle, as the page shows it.
     const cropWidth = Math.min(width, Math.round(height * 1.6));
     const crop = {

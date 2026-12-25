@@ -101,6 +101,30 @@ const Content = styled.div`
   }
 `;
 
+const Phones = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px ${({ theme }) => theme.cardBorder};
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+    color: ${({ theme }) => theme.muted};
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+`;
+
 const Aside = styled.aside`
   align-self: start;
   position: sticky;
@@ -193,6 +217,27 @@ export const ProjectDetailView = ({ project, next }: ProjectDetailViewProps) => 
           <p>{project.overview}</p>
         </section>
 
+        {project.phones ? (
+          <section>
+            <h2>On a phone</h2>
+            <Phones>
+              {project.phones.map((phone) => (
+                <figure key={phone.imageName}>
+                  <img
+                    srcSet={srcSet("wide", phone.imageName)}
+                    sizes="(max-width: 560px) 45vw, 227px"
+                    alt={phone.alt}
+                    width={393}
+                    height={659}
+                    loading="lazy"
+                  />
+                  <figcaption>{phone.caption}</figcaption>
+                </figure>
+              ))}
+            </Phones>
+          </section>
+        ) : null}
+
         <section>
           <h2>What I did</h2>
           <ul>
@@ -201,6 +246,17 @@ export const ProjectDetailView = ({ project, next }: ProjectDetailViewProps) => 
             ))}
           </ul>
         </section>
+
+        {project.details?.map((detail) => (
+          <section key={detail.title}>
+            <h2>{detail.title}</h2>
+            <ul>
+              {detail.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         <section>
           <h2>The challenge</h2>

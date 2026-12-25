@@ -26,6 +26,7 @@ export const CertificationsList = ({ items }: CertificationsListProps) => (
         <div>
           <h3>{cert.title}</h3>
           <p className="where">{cert.issuer}</p>
+          {cert.covered ? <p>{cert.covered}</p> : null}
           {cert.credentialUrl ? (
             <CredLink href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
               {cert.badge ? "View badge" : "View certificate"} ↗

@@ -60,6 +60,8 @@ export interface CertificationItem {
   /** Says "View badge" on the link instead of "View certificate". */
   badge?: boolean;
   skills: string[];
+  /** What the course covered. */
+  covered?: string;
 }
 
 export interface ProjectItem {
@@ -83,6 +85,10 @@ export interface ProjectItem {
   featured: boolean;
   /** His own product, shown apart from client work and side projects. */
   product?: boolean;
+  /** Phone screenshots: names in src/assets/images that start with "phone-". */
+  phones?: { imageName: string; alt: string; caption: string }[];
+  /** Extra sections, shown after "What I did". */
+  details?: { title: string; items: string[] }[];
   imageAlt: string;
 }
 

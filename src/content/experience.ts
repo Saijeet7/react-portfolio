@@ -118,6 +118,8 @@ export const certifications: CertificationItem[] = [
     issuer: "Claude Academy (Anthropic)",
     issued: "Dec 2026",
     credentialUrl: "/files/claude-code-in-action-badge.png",
+    covered:
+      "Steering long sessions, writing rules an agent follows, automating repeat work, and checking the result before trusting it.",
     badge: true,
     skills: ["Claude Code"],
   },
@@ -126,6 +128,8 @@ export const certifications: CertificationItem[] = [
     issuer: "Claude Academy (Anthropic)",
     issued: "Dec 2026",
     credentialId: "58d06b1234b8bd802351efbe492131dd",
+    covered:
+      "Planning, building and reviewing code with an agent, managing its context, and extending it with subagents, skills, MCP and hooks.",
     credentialUrl: "https://academy.claude.com/verify/58d06b1234b8bd802351efbe492131dd",
     badge: true,
     skills: ["Claude Code"],
