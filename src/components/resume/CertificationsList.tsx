@@ -21,14 +21,14 @@ interface CertificationsListProps {
 export const CertificationsList = ({ items }: CertificationsListProps) => (
   <div>
     {items.map((cert) => (
-      <ResumeRow key={cert.credentialId}>
+      <ResumeRow key={cert.title}>
         <div className="when">{cert.issued}</div>
         <div>
           <h3>{cert.title}</h3>
           <p className="where">{cert.issuer}</p>
           {cert.credentialUrl ? (
             <CredLink href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
-              View certificate ↗
+              {cert.badge ? "View badge" : "View certificate"} ↗
             </CredLink>
           ) : null}
         </div>

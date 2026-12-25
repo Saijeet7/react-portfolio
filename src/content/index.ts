@@ -4,6 +4,7 @@ export {
   projects,
   featuredProjects,
   archiveProjects,
+  productProjects,
   getNextProject,
   otherClientProjects,
   getProjectBySlug,

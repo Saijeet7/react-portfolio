@@ -93,11 +93,11 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "Backend",
-    items: ["PHP", "Laravel"],
+    items: ["PHP", "Laravel", "Firebase"],
   },
   {
     label: "AI",
-    items: ["Cursor", "Claude", "Prompting", "AI-assisted development"],
+    items: ["Cursor", "Claude", "Claude Code", "Prompting", "AI-assisted development"],
   },
   {
     label: "Delivery and tools",
@@ -113,6 +113,23 @@ export const skills: SkillGroup[] = [
 ];
 
 export const certifications: CertificationItem[] = [
+  {
+    title: "Claude Code in action",
+    issuer: "Claude Academy (Anthropic)",
+    issued: "Dec 2026",
+    credentialUrl: "/files/claude-code-in-action-badge.png",
+    badge: true,
+    skills: ["Claude Code"],
+  },
+  {
+    title: "Claude Code 101",
+    issuer: "Claude Academy (Anthropic)",
+    issued: "Dec 2026",
+    credentialId: "58d06b1234b8bd802351efbe492131dd",
+    credentialUrl: "https://academy.claude.com/verify/58d06b1234b8bd802351efbe492131dd",
+    badge: true,
+    skills: ["Claude Code"],
+  },
   {
     title: "The Complete JavaScript Course 2025: From Zero to Expert!",
     issuer: "Udemy",

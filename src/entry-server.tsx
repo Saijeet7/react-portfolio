@@ -10,7 +10,7 @@ import type { HelmetServerState } from "react-helmet-async";
 import { App } from "@/app/App";
 import { routes } from "@/app/routes";
 import { SITE_URL } from "@/constants";
-import { featuredProjects, projects } from "@/content";
+import { archiveProjects, projects } from "@/content";
 
 export { SITE_URL };
 
@@ -23,7 +23,7 @@ export const pages: { path: string; priority?: string }[] = [
   { path: "/contact", priority: "0.7" },
   ...projects.map((project) => ({
     path: `/project/${project.slug}`,
-    priority: featuredProjects.includes(project) ? "0.7" : undefined,
+    priority: archiveProjects.includes(project) ? undefined : "0.7",
   })),
   { path: "/gym", priority: "0.3" },
   { path: "/404" },

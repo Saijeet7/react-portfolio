@@ -2,7 +2,7 @@ import { DocumentHead } from "@/components/seo/DocumentHead";
 import { ProjectList } from "@/components/projects/ProjectList";
 import { ConfidentialWorkNote } from "@/components/projects/ConfidentialWorkNote";
 import { PageHeader, Section, SectionHeading } from "@/components/ui/Primitives";
-import { archiveProjects, featuredProjects } from "@/content";
+import { archiveProjects, featuredProjects, productProjects } from "@/content";
 import { breadcrumbJsonLd, projectListJsonLd } from "@/utils/seo";
 
 export const ProjectsPage = () => (
@@ -16,7 +16,7 @@ export const ProjectsPage = () => (
           { name: "Home", path: "/" },
           { name: "Work", path: "/project" },
         ]),
-        projectListJsonLd(featuredProjects),
+        projectListJsonLd([...featuredProjects, ...productProjects]),
       ]}
     />
     <PageHeader
@@ -27,7 +27,12 @@ export const ProjectsPage = () => (
     <h2 className="screen-reader-text">Client websites</h2>
     <ProjectList projects={featuredProjects} first lead />
 
-    <Section aria-labelledby="more-heading" style={{ marginTop: 48 }}>
+    <Section aria-labelledby="products-heading" style={{ marginTop: 48 }}>
+      <SectionHeading id="products-heading" title="My own products" />
+      <ProjectList projects={productProjects} />
+    </Section>
+
+    <Section aria-labelledby="more-heading">
       <SectionHeading id="more-heading" title="Not listed here" />
       <ConfidentialWorkNote />
     </Section>

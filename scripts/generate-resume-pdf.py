@@ -33,7 +33,7 @@ def clean(text: str) -> str:
 
 
 def section(pdf: CV, title: str) -> None:
-    pdf.ln(1.6)
+    pdf.ln(0.9)
     pdf.set_font("Helvetica", "B", 10.5)
     pdf.set_text_color(*ACCENT)
     pdf.cell(0, 5.5, title.upper(), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -128,7 +128,8 @@ def contact_header(pdf: CV) -> None:
     pdf.cell(pdf.get_string_width("Kathmandu, Nepal  |  "), 4.5, "Kathmandu, Nepal  |  ")
     linked_cell(pdf, "saijeet2022@gmail.com", "mailto:saijeet2022@gmail.com", color=MUTED)
     separator(pdf)
-    linked_cell(pdf, "saijeet.com", "https://saijeet.com", color=MUTED, ln=True)
+    linked_cell(pdf, "saijeet.com", "https://saijeet.com", color=MUTED)
+    separator(pdf)
 
     linked_cell(
         pdf,
@@ -158,8 +159,8 @@ def project_entry(pdf: CV, title: str, detail: str, url: str | None = None) -> N
 
 def build() -> None:
     pdf = CV(format="A4", unit="mm")
-    pdf.set_auto_page_break(auto=True, margin=8)
-    pdf.set_margins(16, 10, 16)
+    pdf.set_auto_page_break(auto=True, margin=6)
+    pdf.set_margins(16, 8, 16)
     pdf.add_page()
 
     pdf.set_font("Helvetica", "B", 20)
@@ -230,6 +231,8 @@ def build() -> None:
 
     section(pdf, "Selected Projects")
     projects = [
+        ("Brawnberry (2026)", "Own product: workout and food web app", "https://brawnberry.vercel.app/"),
+        ("Noteloft (2026)", "Own product: notes web app that works offline", "https://noteloft.vercel.app/"),
         ("Sherpa Tashi (2026)", "Design, development and SEO", "https://sherpatashi.com/"),
         ("Discovery World Trekking (since 2024)", "Project lead and SEO", "https://www.discoveryworldtrekking.com/"),
         ("Capstone Debate (since 2024)", "Project lead and frontend", "https://capstonedebate.com/"),
@@ -252,8 +255,8 @@ def build() -> None:
         ("Frontend", "HTML, CSS and SCSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, styled-components"),
         ("WordPress", "Custom themes, ACF Pro, custom post types, Gutenberg blocks, Gravity Forms"),
         ("Practice", "Figma to code, responsive layout, accessibility (WCAG), performance, email templates, SEO"),
-        ("Backend", "PHP, Laravel"),
-        ("AI", "Cursor, Claude, prompting, AI-assisted development"),
+        ("Backend", "PHP, Laravel, Firebase"),
+        ("AI", "Cursor, Claude, Claude Code, prompting, AI-assisted development"),
         ("Delivery and tools", "Project management, client communication, Git, Basecamp, Slack, Microsoft Azure"),
     ]
     for label, values in skills:
@@ -272,6 +275,7 @@ def build() -> None:
     company_line(pdf, "University of Wolverhampton", "Graduated")
 
     section(pdf, "Certifications")
+    bullet(pdf, "Claude Code in action, and Claude Code 101 - Claude Academy, Anthropic (Dec 2026)")
     bullet(pdf, "The Complete JavaScript Course 2025: From Zero to Expert! - Udemy (May 2026)")
     bullet(pdf, "Django with React | An Ecommerce Website - Udemy (Jul 2022)")
 

@@ -10,7 +10,13 @@ import {
   SecondaryAnchor,
   TextLink,
 } from "@/components/ui/Primitives";
-import { experience, homeProjects, otherClientProjects, profile } from "@/content";
+import {
+  experience,
+  homeProjects,
+  otherClientProjects,
+  productProjects,
+  profile,
+} from "@/content";
 import { socialLinks } from "@/constants";
 import { personJsonLd, websiteJsonLd } from "@/utils/seo";
 
@@ -178,6 +184,11 @@ export const HomePage = () => (
         }
       />
       <ProjectList projects={homeProjects} lead />
+    </Section>
+
+    <Section aria-labelledby="products-heading">
+      <SectionHeading id="products-heading" title="My own products" />
+      <ProjectList projects={productProjects} />
     </Section>
 
     <AiBand aria-labelledby="ai-heading">

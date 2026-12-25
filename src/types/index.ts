@@ -55,8 +55,10 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   issued: string;
-  credentialId: string;
+  credentialId?: string;
   credentialUrl?: string;
+  /** Says "View badge" on the link instead of "View certificate". */
+  badge?: boolean;
   skills: string[];
 }
 
@@ -79,6 +81,8 @@ export interface ProjectItem {
   /** File name in src/assets/images, to find its smaller copies. */
   imageName: string;
   featured: boolean;
+  /** His own product, shown apart from client work and side projects. */
+  product?: boolean;
   imageAlt: string;
 }
 

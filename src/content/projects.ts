@@ -20,11 +20,80 @@ import natureExcursionImg from "@/assets/images/nature-excursion.webp";
 import sherpaTashiImg from "@/assets/images/sherpa-tashi.webp";
 import filmInNepalImg from "@/assets/images/film-in-nepal.webp";
 import idealayaImg from "@/assets/images/idealaya.webp";
+import brawnberryImg from "@/assets/images/brawnberry.webp";
+import noteloftImg from "@/assets/images/noteloft.webp";
 import lastDoorImg from "@/assets/images/last-door.webp";
 
 const WP_THEME = ["WordPress (custom theme)", "ACF", "JavaScript", "SCSS"];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "brawnberry",
+    slug: "brawnberry",
+    title: "Brawnberry",
+    sector: "Web app · Fitness",
+    year: "2026",
+    summary:
+      "A workout and food tracker with a camera form check that runs on the phone.",
+    overview:
+      "I train at the gym and wanted my workouts, food and progress in one place. Brawnberry makes a weekly plan, logs sets and cardio, tracks food and supplements, and shows strength and weight over time. It works without a connection and installs to a phone's home screen.",
+    role: "Product, design and development",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "IndexedDB",
+      "Firebase",
+      "MediaPipe",
+      "Gemini API",
+    ],
+    features: [
+      "Workout logger with rest and cardio timers, supersets and drop sets",
+      "Plan maker that builds a week from a few questions",
+      "Form check that counts reps and gives spoken corrections; the video never leaves the device",
+      "Food diary with barcode scanning, and AI estimates from a photo of a meal",
+      "Optional Google sign-in to sync between devices",
+    ],
+    challenges:
+      "A gym often has poor signal, and body tracking is personal. The app had to keep working offline and keep video private.",
+    solutions:
+      "Everything is saved on the device first and synced later. Body tracking runs in the browser, and only photos the user chooses to send go to the AI service.",
+    live: "https://brawnberry.vercel.app/",
+    image: brawnberryImg,
+    imageName: "brawnberry",
+    featured: false,
+    product: true,
+    imageAlt: "Brawnberry's Today screen with the day's workout, food and weight",
+  },
+  {
+    id: "noteloft",
+    slug: "noteloft",
+    title: "Noteloft",
+    sector: "Web app · Notes",
+    year: "2026",
+    summary: "A quiet notes app that works the same on a laptop and a phone.",
+    overview:
+      "I moved from a Mac to Windows and missed the Notes app, so I built one for the browser. Noteloft has folders, checklists, tables, a small code editor and version history. It opens and saves without a connection, then syncs between devices.",
+    role: "Product, design and development",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Tiptap", "IndexedDB", "Firebase"],
+    features: [
+      "Editor with headings, checklists, tables, highlights and code in 15 languages",
+      "Search across every note, and a To-do screen that gathers all checklists",
+      "Version history for each note, with preview and restore",
+      "Sharing by a short code; the copy is encrypted in the browser first",
+      "Optional Google sign-in to sync between devices",
+    ],
+    challenges:
+      "The same note can be edited on two devices while one is offline, and no text should ever be lost.",
+    solutions:
+      "Notes live on the device first. When two versions differ, the app compares both with the last one they shared, and keeps both if the text changed on each side.",
+    live: "https://noteloft.vercel.app/",
+    image: noteloftImg,
+    imageName: "noteloft",
+    featured: false,
+    product: true,
+    imageAlt: "Noteloft on a laptop, with folders, a note list and an open note",
+  },
   {
     id: "sherpa-tashi",
     slug: "sherpa-tashi",
@@ -601,11 +670,18 @@ export const getProjectBySlug = (slug: string): ProjectItem | undefined =>
   projects.find((project) => project.slug === slug);
 
 export const featuredProjects = projects.filter((project) => project.featured);
-export const archiveProjects = projects.filter((project) => !project.featured);
+export const productProjects = projects.filter((project) => project.product);
+export const archiveProjects = projects.filter(
+  (project) => !project.featured && !project.product,
+);
 
-/** The project after this one among its own kind, client work or side projects; the last leads back to the first. */
+/** The project after this one among its own kind (client work, products or side projects); the last leads back to the first. */
 export const getNextProject = (project: ProjectItem): ProjectItem => {
-  const group = project.featured ? featuredProjects : archiveProjects;
+  const group = project.featured
+    ? featuredProjects
+    : project.product
+      ? productProjects
+      : archiveProjects;
   return group[(group.indexOf(project) + 1) % group.length] ?? project;
 };
 
